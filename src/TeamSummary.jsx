@@ -1,0 +1,102 @@
+import { useEffect, useRef } from "react";
+import { TEAM_LIMIT } from "./useTeam.jsx";
+import { Link } from 'react-router'
+
+const buttonClass = "rounded-lg px-4 py-2 text-white disabled:opacity-40 disabled:cursor-not-allowed";
+
+export default function TeamSummary({
+  members, captainId, waiting,
+  onRemove, onMakeCaptain, onMove, onClear, onReplace, onCancel,
+}) {
+  const choiceRef = useRef(null);
+  const locked = Boolean(waiting);
+
+  useEffect(() => {
+    if (waiting) choiceRef.current?.focus();
+  }, [waiting]);
+
+  return (
+    <section className="team-summary w-full space-y-6" aria-label="Your team">
+      <h2 className="text-3xl font-bold text-gray-900 text-left">Your Team</h2>
+
+      <div className="w-full space-y-3 font-semibold text-center">
+        <p role="status">- Team count: {members.length} of {TEAM_LIMIT} -</p>
+
+        {waiting && (
+          <div ref={choiceRef} tabIndex={-1} role="group" aria-labelledby="replace-title"
+            className="space-y-2 rounded-lg border-2 border-gray-800 bg-white p-3">
+            <h3 id="replace-title" className="font-semibold text-gray-900">
+              {waiting.name} is waiting to join. Who should it replace?
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {members.map((pokemon) => (
+                <button key={pokemon.id} type="button" className={`${buttonClass} bg-red-700`}
+                  onClick={() => onReplace(pokemon.id)}>
+                  Replace {pokemon.name} ×
+                </button>
+              ))}
+              <button type="button" className={`${buttonClass} bg-teal-700`} onClick={onCancel}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="w-full space-y-3 text-center">
+        {members.length === 0 && <p>Your team is empty. <Link to="/" className="underline">Add a Pokémon from the roster</Link>.</p>}
+
+        <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {members.map((pokemon, index) => (
+            <li key={pokemon.id}
+              className="space-y-2 break-words rounded-lg border-2 border-red-800 bg-red-50 p-3">
+              <h3 className="font-semibold text-gray-900">{pokemon.name}</h3>
+              <Link to={`/pokemon/${pokemon.id}`} state={{ from: '/team' }} className="inline-block text-sm underline"
+                aria-label={`View details for ${pokemon.name}`}>
+                View details
+              </Link>
+              <p className="text-sm">
+                Slot {index + 1}
+                {pokemon.id === captainId && <strong className="text-teal-800">, ★ Captain</strong>}
+              </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" className={`${buttonClass} bg-teal-700`}
+                  disabled={locked || pokemon.id === captainId}
+                  aria-label={`Make ${pokemon.name} captain`}
+                  onClick={() => onMakeCaptain(pokemon.id)}>
+                  Make captain ★
+                </button>
+                <button type="button" className={`${buttonClass} bg-red-500`} disabled={locked}
+                  aria-label={`Remove ${pokemon.name}`}
+                  onClick={() => onRemove(pokemon.id)}>
+                  Remove ×
+                </button>
+                <button type="button" className={`${buttonClass} bg-black`}
+                  disabled={locked || index === 0}
+                  aria-label={`Move ${pokemon.name} up`}
+                  onClick={() => onMove(pokemon.id, -1)}>
+                  Move up ▴
+                </button>
+                <button type="button" className={`${buttonClass} bg-blue-900`}
+                  disabled={locked || index === members.length - 1}
+                  aria-label={`Move ${pokemon.name} down`}
+                  onClick={() => onMove(pokemon.id, 1)}>
+                  Move down ▾
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <hr />
+      <button type="button" className={`${buttonClass} w-full bg-red-500`}
+        onClick={onClear} disabled={locked || members.length === 0}>
+        Clear Team ×
+      </button>
+      <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
+        Back to Browse Pokémon ↵
+      </Link>
+    </section>
+  );
+}
