@@ -45,7 +45,13 @@ export default function PokemonPage({ teamIds, pendingId, onTeamToggle }) {
           >
             {selected ? 'Remove from team ×' : 'Select to team ✓'}
           </button>
-          <nav className="grid grid-cols-2 gap-2" aria-label="Other Pokémon">
+          {fromTeam && (
+            <Link to="/team" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
+              Back to team ↵
+            </Link>
+          )}
+        </div>
+        <nav className="grid grid-cols-2 gap-2 mt-5" aria-label="Other Pokémon">
             {previous && (
               <Link to={pathTo(previous)} state={state} aria-label={`Previous Pokémon: ${previous.name}`} className={`btn col-start-1 ${stepClass} bg-gray-900`}>
                 ❮ Previous: {previous.name}
@@ -57,15 +63,9 @@ export default function PokemonPage({ teamIds, pendingId, onTeamToggle }) {
               </Link>
             )}
           </nav>
-          {fromTeam && (
-            <Link to="/team" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
-              Back to team ↵
-            </Link>
-          )}
-          <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
+          <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white mt-5">
             Back to Browse Pokémon ↵
           </Link>
-        </div>
       </div>
     </section>
   )

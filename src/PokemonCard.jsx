@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import PokemonDetails from './PokemonDetail.jsx'
 
-
 const badgeColors = {
   Normal: 'bg-gray-200 text-gray-900',
   Fire: 'bg-red-200 text-red-900',
@@ -23,7 +22,6 @@ const badgeColors = {
   Steel: 'bg-slate-400 text-slate-950',
   Fairy: 'bg-pink-300 text-pink-950',
 }
-
 
 const minLevel = 1
 const maxLevel = 5
@@ -48,8 +46,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
     setLevel(minLevel)
   }
 
-  const mainType = pokemon.type.split('/')[0]
-  const badgeColor = badgeColors[mainType] ?? 'bg-gray-200 text-gray-900'
+  const types = pokemon.type.split('/')
   const cardColor = selected
     ? 'border-teal-700 bg-teal-50 ring-4 ring-teal-600'
     : 'border-gray-800 bg-white'
@@ -60,7 +57,13 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
         <img src={pokemon.image} alt={pokemon.name} className="aspect-square w-full max-w-48 object-contain bg-amber-50 rounded-lg" />
         <p className="absolute top-2 left-2 py-1 text-sm text-gray-600">No. {String(pokemon.id).padStart(3, '0')}</p>
         <h3 className="text-xl font-semibold text-gray-900">{pokemon.name}</h3>
-        <span className={`pokemon-type rounded-full px-3 py-1 text-sm font-medium ${badgeColor}`}>{pokemon.type}</span>
+        <div className="pokemon-type flex gap-1">
+          {types.map((type) => (
+            <span key={type} className={`rounded-full px-3 py-1 text-sm font-medium ${badgeColors[type] ?? 'bg-gray-200 text-gray-900'}`}>
+              {type}
+            </span>
+          ))}
+        </div>
       </Link>
       <p className={selected ? 'font-bold text-emerald-800' : ''}>
         {selected ? 'On your team' : isWaiting ? 'Waiting to join' : 'Not selected'}
@@ -77,7 +80,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
           onClick={() => onTeamToggle(pokemon.id)}
           className={`px-4 py-2 rounded-lg text-white disabled:opacity-40 disabled:cursor-not-allowed ${selected ? 'bg-teal-700' : 'bg-yellow-500'}`}
         >
-          Select for team ✓
+          Select for team ⊞
         </button>
 
         <button
@@ -118,7 +121,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
       <Link
         to={`/pokemon/${pokemon.id}`}
         aria-label={`See detail for ${pokemon.name}`}
-        className="btn mt-auto block w-full rounded-lg bg-slate-700 px-4 py-2 text-center text-sm text-white"
+        className="btn mt-auto block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-sm text-white"
       >
         See detail
       </Link>
