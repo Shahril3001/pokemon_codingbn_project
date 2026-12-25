@@ -7,7 +7,6 @@ function ids(records) {
   return records.map((pokemon) => pokemon.id);
 }
 
-// Bulbasaur (1), Charmander (4), Squirtle (7), deliberately out of order.
 const sample = [7, 1, 4].map((id) => roster.find((pokemon) => pokemon.id === id));
 
 test("number sorts by Pokédex number", () => {

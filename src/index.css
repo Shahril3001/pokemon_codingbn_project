@@ -12,6 +12,17 @@ body {
   background-color: #fff;
 }
 
+.skip-link { position: absolute; left: -999rem; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: #000; color: #fff; padding: 8px 16px; }
+
+/* Dark theme */
+:root[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] body, [data-theme="dark"] .app { background-color: #16182a; }
+[data-theme="dark"] .page, [data-theme="dark"] .page :is(.text-gray-900, .text-gray-700, .text-gray-600, .text-emerald-800, .detail-back) { color: #e8e9f3; }
+[data-theme="dark"] :is(#kanto-starters, #kanto-starters h2, .trainer-note, .trainer-note h2, .team-summary, .team-summary h2, .team-detail, .team-detail h2, .guide, .detail-card, article, .team-summary li, .team-summary [role="group"], .compare-card, .trainer-note li) { background-color: #23263d !important; }
+[data-theme="dark"] .facts :is(dd, div) { color: #111; }
+[data-theme="dark"] .facts, [data-theme="dark"] .facts .text-gray-900 { color: #111; }
+
 /* Layout */
 .app { min-height: 100vh; background-color: #f8f6ec; }
 
@@ -152,20 +163,18 @@ body {
 }
 
 .nav-menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(8px, 3vw, 24px);
-  width: 100%;
-  margin: 20px auto 4px;
-  padding: 8px;
-  border-radius: 15px;
-  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  flex: 1 1 20rem;
+  max-width: 56rem;
+  gap: 8px;
 }
 
+.nav-menu a { display: flex; align-items: center; justify-content: center; }
+
 @media (max-width: 480px) {
-  .nav-menu { display: grid; grid-template-columns: 1fr 1fr; }
-  .nav-menu a { display: flex; align-items: center; justify-content: center; }
+  .nav-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 0.75rem; }
+  .nav-menu a { padding-inline: 4px; }
 }
 
 .card-image { width: 100%; max-width: 20rem; aspect-ratio: 1; margin: 0 auto 12px; }
@@ -223,13 +232,40 @@ body {
   background-color: #FFFBEB;
 }
 
+.website-theme {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Sticky top bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  background-color: #2e314e;
+}
+
+.top-logo { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 2px solid #f8d751; border-radius: 10px; font-weight: 700; }
+.top-logo-mark { padding: 4px 8px; border-radius: 6px; background: #f8d751; color: #2e314e; }
+.top-bar .nav-menu { margin: 0 0 0 auto; }
+
+html { scroll-padding-top: 11rem; }
+
 
 @media (hover: hover) {
-article:hover{
-  cursor: pointer;
-  transform: scale(1.02);
-  filter: brightness(1.05);
-}
+  article:hover{
+    cursor: pointer;
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
 }
 
 .pokemon-type {

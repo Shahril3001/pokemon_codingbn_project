@@ -22,12 +22,12 @@ const badgeColors = {
 }
 
 const statStyles = {
-  hp: ["HP", "bg-yellow-500"],
-  attack: ["Attack", "bg-yellow-500"],
-  defense: ["Defense", "bg-yellow-400"],
-  "special-attack": ["Sp. Atk", "bg-yellow-500"],
-  "special-defense": ["Sp. Def", "bg-yellow-500"],
-  speed: ["Speed", "bg-yellow-500"],
+  hp: ["HP", "bg-green-500"],
+  attack: ["Attack", "bg-green-500"],
+  defense: ["Defense", "bg-green-500"],
+  "special-attack": ["Sp. Atk", "bg-green-500"],
+  "special-defense": ["Sp. Def", "bg-green-500"],
+  speed: ["Speed", "bg-green-500"],
 };
 
 const storageKey = id => `pokedex-facts-${id}`;

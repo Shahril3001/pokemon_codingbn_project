@@ -26,7 +26,7 @@ const badgeColors = {
 const minLevel = 1
 const maxLevel = 5
 
-function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTeamToggle, noteCount }) {
+function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, teamFull, onTeamToggle, noteCount, layout }) {
   const [showDetails, setShowDetails] = useState(false)
   const [level, setLevel] = useState(minLevel)
 
@@ -47,14 +47,15 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
   }
 
   const types = pokemon.type.split('/')
+  const list = layout === 'list'
   const cardColor = selected
     ? 'border-teal-700 bg-teal-50 ring-4 ring-teal-600'
     : 'border-gray-800 bg-white'
 
   return (
-    <article className={`relative flex h-full min-w-0 flex-col items-center gap-2 rounded-lg border shadow-sm px-4 pb-4 pt-12 ${cardColor}`}>
+    <article className={`relative flex h-full min-w-0 flex-col items-center gap-2 rounded-lg border shadow-sm px-4 pb-4 pt-12 ${list ? 'sm:flex-row sm:flex-wrap sm:justify-between' : ''} ${cardColor}`}>
       <Link to={`/pokemon/${pokemon.id}`} className="flex flex-col items-center gap-2">
-        <img src={pokemon.image} alt={pokemon.name} className="aspect-square w-full max-w-48 object-contain bg-amber-50 rounded-lg" />
+        <img src={pokemon.image} alt={pokemon.name} loading="lazy" className={`${list ? 'sm:max-w-24' : 'max-w-48'} aspect-square w-full object-contain bg-amber-50 rounded-lg`} />
         <p className="absolute top-2 left-2 py-1 text-sm text-gray-600">No. {String(pokemon.id).padStart(3, '0')}</p>
         <h3 className="text-xl font-semibold text-gray-900">{pokemon.name}</h3>
         <div className="pokemon-type flex gap-1">
@@ -65,6 +66,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
           ))}
         </div>
       </Link>
+      <p className="text-sm font-semibold">Base stat total: {pokemon.total}</p>
       <p className={selected ? 'font-bold text-emerald-800' : ''}>
         {selected ? 'On your team' : isWaiting ? 'Waiting to join' : 'Not selected'}
       </p>
@@ -72,15 +74,16 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
         <p className="rounded-full bg-yellow-200 px-3 text-sm font-semibold text-yellow-900">★ Captain</p>
       )}
       <p className="text-sm">Field notes: {noteCount}</p>
+      {teamFull && !selected && <p className="text-sm text-red-500">Your team is full. Remove a member to add this one.</p>}
       <div className="card-button-grid grid grid-cols-2 gap-2 w-full">
         <button
           type="button"
           aria-pressed={selected}
-          disabled={teamLocked}
+          disabled={teamLocked || (teamFull && !selected)}
           onClick={() => onTeamToggle(pokemon.id)}
-          className={`px-4 py-2 rounded-lg text-white disabled:opacity-40 disabled:cursor-not-allowed ${selected ? 'bg-teal-700' : 'bg-yellow-500'}`}
+          className={`px-4 py-2 rounded-lg text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:opacity-40 ${selected ? 'bg-red-500 ' : 'bg-yellow-500'}`}
         >
-          Select for team ⊞
+          {selected ? 'Remove from team ×' : 'Add to team ✓'}
         </button>
 
         <button
@@ -92,7 +95,6 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
           {showDetails ? 'Hide details ▴' : 'Show details ▾'}
         </button>
       </div>
-
       {showDetails && (
         <div className="w-full space-y-2 border-t border-gray-300 pt-2">
           <p className="text-sm text-gray-700 text-justify">{pokemon.description}</p>
@@ -123,7 +125,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, onTe
         aria-label={`See detail for ${pokemon.name}`}
         className="btn mt-auto block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-sm text-white"
       >
-        See detail
+        See detail ⓘ
       </Link>
     </article>
   )

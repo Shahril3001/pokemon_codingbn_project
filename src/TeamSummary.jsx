@@ -1,14 +1,19 @@
-import { useEffect, useRef } from "react";
-import { TEAM_LIMIT } from "./useTeam.jsx";
+import { useEffect, useRef, useState } from "react";
+import { TEAM_LIMIT } from "./components/ui/useTeam.jsx";
 import { Link } from 'react-router'
+import TeamPicker from "./components/ui/TeamPicker.jsx";
+import TeamStats from "./components/ui/TeamStats.jsx";
+import { analyseTeam } from "./components/typeChart.js";
 
 const buttonClass = "rounded-lg px-4 py-2 text-white disabled:opacity-40 disabled:cursor-not-allowed";
 
 export default function TeamSummary({
   members, captainId, waiting,
-  onRemove, onMakeCaptain, onMove, onClear, onReplace, onCancel,
+  onToggle, onRemove, onMakeCaptain, onMove, onClear, onReplace, onCancel,
 }) {
   const choiceRef = useRef(null);
+  const [confirming, setConfirming] = useState(false);
+  const { covered, uncovered, shared } = analyseTeam(members);
   const locked = Boolean(waiting);
 
   useEffect(() => {
@@ -44,9 +49,10 @@ export default function TeamSummary({
       </div>
 
       <div className="w-full space-y-3 text-center">
-        {members.length === 0 && <p>Your team is empty. <Link to="/" className="underline">Add a Pokémon from the roster</Link>.</p>}
+        {members.length === 0 && <p>Your team is empty. Choose a Pokémon below.</p>}
 
         <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
+
           {members.map((pokemon, index) => (
             <li key={pokemon.id}
               className="space-y-2 break-words rounded-lg border-2 border-red-800 bg-red-50 p-3">
@@ -86,14 +92,43 @@ export default function TeamSummary({
               </div>
             </li>
           ))}
+          {Array.from({ length: TEAM_LIMIT - members.length }, (_, i) => (
+            <li key={`empty-${i}`} className="rounded-lg border-2 border-dashed border-red-800 p-3">
+              <button type="button" className="rounded-lg bg-black px-4 py-2 text-white" onClick={() => {
+                const search = document.getElementById("team-search");
+                search.scrollIntoView({ block: "start" });
+                search.focus({ preventScroll: true });
+              }}>Slot {members.length + i + 1} is empty. Choose a Pokémon</button>
+            </li>
+          ))}
         </ol>
       </div>
+      <hr />
+      <TeamPicker teamIds={members.map((p) => p.id)} full={members.length >= TEAM_LIMIT} locked={locked} onToggle={onToggle} />
+      <TeamStats members={members} />
+
+      {members.length > 0 && (
+        <div className="space-y-2 text-left">
+          <h3 className="font-semibold">Super-effective coverage: {covered.length} of 18</h3>
+          <p>Covered: {covered.join(", ") || "none"}</p>
+          <p>Not covered: {uncovered.join(", ") || "none"}</p>
+          <h3 className="font-semibold">Shared weaknesses: {shared.length}</h3>
+          <p>{shared.join(", ") || "No attacking type hits two or more members for extra damage."}</p>
+        </div>
+      )}
 
       <hr />
       <button type="button" className={`${buttonClass} w-full bg-red-500`}
-        onClick={onClear} disabled={locked || members.length === 0}>
+        onClick={() => setConfirming(true)} disabled={locked || members.length === 0}>
         Clear Team ×
       </button>
+      {confirming && members.length > 0 && (
+        <div role="group" aria-label="Confirm clearing the team" className="flex flex-wrap justify-center gap-2">
+          <p className="w-full">Remove all members from your team?</p>
+          <button type="button" autoFocus className={`${buttonClass} bg-teal-700`} onClick={() => setConfirming(false)}>Keep team</button>
+          <button type="button" className={`${buttonClass} bg-red-700`} onClick={() => { onClear(); setConfirming(false); }}>Clear team</button>
+        </div>
+      )}
       <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
         Back to Browse Pokémon ↵
       </Link>

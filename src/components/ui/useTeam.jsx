@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { roster } from "./pokemonData.js";
+import { roster } from "../../pokemonData.js";
 
-export const TEAM_LIMIT = 3;
-const TEAM_KEY = "pokedex-team-v1";
+export const TEAM_LIMIT = 6;
+const TEAM_KEY = "pokedex.team.v1";
 const knownIds = new Set(roster.map((pokemon) => pokemon.id));
 const emptyTeam = { ids: [], captainId: null, pendingId: null };
 
 function readTeam() {
   try {
-    const saved = JSON.parse(localStorage.getItem(TEAM_KEY));
+    const saved = JSON.parse(localStorage.getItem(TEAM_KEY) ?? localStorage.getItem("pokedex-team-v1"));
     if (!Array.isArray(saved?.ids)) return emptyTeam;
     const ids = [...new Set(saved.ids.filter((id) => knownIds.has(id)))].slice(0, TEAM_LIMIT);
     const captainId = ids.includes(saved.captainId) ? saved.captainId : null;
