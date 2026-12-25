@@ -61,6 +61,7 @@ body {
 
 .header {
   position: relative;
+  overflow: clip;
   padding: 14px 14px 80px;
   background-color: #f8d751;
 }
@@ -69,9 +70,9 @@ body {
 .header::after {
   content: "";
   position: absolute;
-  left: 0;
+  left: -600px;
   bottom: 0;
-  width: 100%;
+  width: calc(100% + 600px);
   height: 60px;
   pointer-events: none;
   background-repeat: repeat-x;
@@ -89,16 +90,13 @@ body {
 }
 
 @keyframes wave {
-  from { background-position-x: 0; }
-  to { background-position-x: 600px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header::before, .header::after { animation: none; }
+  from { transform: translateX(0); }
+  to { transform: translateX(600px); }
 }
 
 .footer {
   position: relative;
+  overflow: clip;
   margin-top: auto;
   padding: 72px 12px 12px;
   background-color: #2e314e;
@@ -108,9 +106,9 @@ body {
 .footer::after {
   content: "";
   position: absolute;
-  left: 0;
+  left: -600px;
   top: 0;
-  width: 100%;
+  width: calc(100% + 600px);
   height: 60px;
   pointer-events: none;
   background-repeat: repeat-x;
@@ -125,10 +123,6 @@ body {
 .footer::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H600 V20 Q450 45 300 20 T0 20Z' fill='%23f8f6ec'/%3E%3C/svg%3E");
   animation: wave 6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer::before, .footer::after { animation: none; }
 }
 
 .header-banner {
