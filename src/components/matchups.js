@@ -1,4 +1,4 @@
-// Attacking type: defending types it hits for 2x, 0.5x and 0x
+
 const chart = {
   Normal: ['', 'Rock Steel', 'Ghost'],
   Fire: ['Grass Ice Bug Steel', 'Fire Water Rock Dragon', ''],

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { roster } from "./components/pokemon.js";
+import PokemonSelect from "./PokemonSelect.jsx";
 
 const pokemonOptions = [...new Map(roster.map((p) => [p.id, p])).values()].sort(
   (a, b) => a.id - b.id
@@ -133,14 +134,13 @@ export default function TrainerNote({ notes, setNotes }) {
         className="w-full space-y-3 text-left"
       >
         <div>
-          <label htmlFor="note-pokemon" className="block">Pokémon:</label>
-          <select id="note-pokemon" name="pokemonId" value={draft.pokemonId}
-            onChange={handleChange} className={fieldClass} {...errorProps("pokemonId")}>
-            <option value="">Choose a Pokémon</option>
-            {pokemonOptions.map((p) => (
-              <option key={p.id} value={p.id}>{p.name}</option>
-            ))}
-          </select>
+          <PokemonSelect
+            label="Pokémon:"
+            options={pokemonOptions}
+            value={Number(draft.pokemonId)}
+            onPick={(id) => handleChange({ target: { name: "pokemonId", value: String(id) } })}
+            buttonProps={errorProps("pokemonId")}
+          />
           {errorMessage("pokemonId")}
         </div>
 
@@ -166,23 +166,22 @@ export default function TrainerNote({ notes, setNotes }) {
 
         <div className="grid grid-cols-2 gap-2">
           <button type="submit" className={`${buttonClass} bg-teal-700`}>
-            {editingId === null ? "Add note" : "Save changes"}
+            {editingId === null ? "Add note ▤" : "Save changes ▤"}
           </button>
           <button type="reset" className={`${buttonClass} bg-red-500`}>
-            {editingId === null ? "Clear" : "Cancel"}
+            {editingId === null ? "Clear ×" : "Cancel ×"}
           </button>
         </div>
       </form>
       <hr/>
       <div className="saved-note w-full space-y-3 text-left">
-        <label htmlFor="note-filter" className="block">Show saved notes for:</label>
-        <select id="note-filter" value={filter} className={fieldClass}
-          onChange={(e) => setFilter(e.target.value)}>
-          <option value="All">All Pokémon</option>
-          {pokemonOptions.map((p) => (
-            <option key={p.id} value={p.id}>{p.name}</option>
-          ))}
-        </select>
+        <PokemonSelect
+          label="Show saved notes for:"
+          options={pokemonOptions}
+          value={filter}
+          allLabel="All Pokémon"
+          onPick={setFilter}
+        />
         <p role="status">
           Showing {visibleNotes.length} of {notes.length} note{notes.length === 1 ? "" : "s"}
         </p>
@@ -207,19 +206,19 @@ export default function TrainerNote({ notes, setNotes }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span>Delete this note?</span>
                   <button type="button" className={`${buttonClass} bg-teal-700`} onClick={() => setDeletingId(null)}>
-                    Keep note
+                    Keep note ↵
                   </button>
                   <button type="button" className={`${buttonClass} bg-red-700`} onClick={() => deleteNote(note.id)}>
-                    Delete note
+                    Delete note ×
                   </button>
                 </div>
               ) : (
                 <div className="flex gap-2">
                   <button type="button" className={`${buttonClass} bg-yellow-500`} onClick={() => startEdit(note)}>
-                    Edit
+                    Edit ✎
                   </button>
                   <button type="button" className={`${buttonClass} bg-red-500`} onClick={() => setDeletingId(note.id)}>
-                    Delete
+                    Delete ×
                   </button>
                 </div>
               )}

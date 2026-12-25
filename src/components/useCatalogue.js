@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { roster } from './pokemon.js'
-import { classroomSample } from '../classroomSample.js'
+import { classroomSample } from './classroomSample.js'
 
 const URL = 'https://graphql.pokeapi.co/v1beta2'
 const QUERY = `{ pokemon(where: { id: { _lte: 1025 } }, order_by: { id: asc }) {
@@ -11,7 +11,7 @@ const QUERY = `{ pokemon(where: { id: { _lte: 1025 } }, order_by: { id: asc }) {
 
 const localById = new Map(roster.map((p) => [p.id, p]))
 const capital = (word) => word[0].toUpperCase() + word.slice(1)
-let cache = null // keeps the live list while the app is open
+let cache = null
 
 async function fetchLive() {
   const response = await fetch(URL, {

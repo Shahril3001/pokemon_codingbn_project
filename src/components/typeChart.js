@@ -44,7 +44,6 @@ export function typeProfile(types) {
   return { weak: list((m) => m > 1), resist: list((m) => m > 0 && m < 1), immune: list((m) => m === 0) };
 }
 
-// Best multiplier one Pokémon's own types achieve against another
 export function bestHit(attackers, defenders) {
   return Math.max(...chart.filter((a) => attackers.includes(a.type)).map((a) => multiplier(a, defenders)));
 }

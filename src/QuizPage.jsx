@@ -90,10 +90,16 @@ export default function QuizPage() {
       {!game && (
         <form onSubmit={start} className="space-y-3">
           <p>{ROUNDS} rounds. Press 1–4 to answer and Enter to continue.</p>
-          <label className="block">Your name
-            <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} className="block w-full rounded-lg border-2 border-gray-800 bg-white p-2 text-black" />
+          <label className="block text-left">Your name:
+            <input 
+              value={name} 
+              maxLength={20}
+              placeholder="Enter your name"
+              onChange={(e) => setName(e.target.value)} 
+              className="block w-full rounded-lg border-2 border-gray-800 bg-white p-2 text-black" 
+            />
           </label>
-          <button type="submit" className={`${button} bg-teal-700`}>Start quiz</button>
+          <button type="submit" className={`${button} bg-teal-700`}>Start quiz ➤</button>
         </form>
       )}
 
@@ -120,7 +126,7 @@ export default function QuizPage() {
             <>
               <p role="status" className="font-semibold">{picked.id === round.answer.id ? "Correct!" : `Wrong. It’s ${round.answer.name}.`}</p>
               <button type="button" autoFocus onClick={advance} className={`${button} bg-teal-700`}>
-                {game.index === ROUNDS - 1 ? "See results" : "Next Pokémon"}
+                {game.index === ROUNDS - 1 ? "See results ⌕" : "Next Pokémon ➤"}
               </button>
             </>
           )}
@@ -136,17 +142,17 @@ export default function QuizPage() {
               <li key={p.id} className="text-sm"><img src={p.image} alt="" className="w-full" />{p.name}</li>
             ))}
           </ul>
-          <button type="button" onClick={start} className={`${button} bg-teal-700`}>Play again</button>
-          <button type="button" onClick={() => setGame(null)} className={`${button} ml-2 bg-black`}>Change name</button>
+          <button type="button" onClick={start} className={`${button} bg-teal-700`}>Play again ⟲</button>
+          <button type="button" onClick={() => setGame(null)} className={`${button} ml-2 bg-yellow-500`}>Change name ✎</button>
         </div>
       )}
 
     </section>
 
     <section className="team-summary w-full space-y-4" aria-label="Leaderboard">
-          <h2 className="text-2xl font-bold text-gray-900 text-left">Top 10</h2>
+          <h2 className="text-2xl font-bold text-gray-900 text-left">✪ Top 10 Leaderboard</h2>
           {scores.length === 0 ? <p>No records yet. Finish a quiz to set the first one.</p> : (
-            <table className="w-full text-left text-sm">
+            <table className="leaderboard-table w-full text-center text-sm">
               <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Time</th></tr></thead>
               <tbody>
                 {scores.map((s, i) => (

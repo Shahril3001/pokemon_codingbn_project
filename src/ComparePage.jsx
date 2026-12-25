@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { roster } from "./components/pokemon.js";
-import { classroomSample } from "./classroomSample.js";
+import { classroomSample } from "./components/classroomSample.js";
 import { matchups } from "./components/matchups.js";
-import { badgeColors } from "./components/typeColors.js";
+import TypeBadge from "./components/ui/TypeBadge.jsx";
 import PokemonSelect from "./PokemonSelect.jsx";
 import { bestHit } from "./components/typeChart.js";
 
@@ -63,12 +63,18 @@ export default function ComparePage({ teamIds = [] }) {
   const result = ready && conclude(a, b, first.stats, second.stats);
 
   const side = (pokemon, other, label, stats, onPick) => (
-    <div className="compare-card space-y-2 rounded-lg border-2 border-gray-800 bg-white p-3">
-      <PokemonSelect label={label} options={options} value={pokemon.id} disabledId={other.id} onPick={onPick} />
+    <div className="compare-card space-y-2 rounded-lg border-5 border-gray-800 bg-white p-3">
+      <PokemonSelect 
+        label={label} 
+        options={options} 
+        value={pokemon.id} 
+        disabledId={other.id} 
+        onPick={onPick} 
+      />
       <img src={pokemon.image} alt={pokemon.name} className="mx-auto aspect-square w-full max-w-48 object-contain" />
       <h3 className="text-xl font-semibold text-gray-900">{pokemon.name}</h3>
-      <p className="flex justify-center gap-1">
-        {pokemon.type.split("/").map((t) => <span key={t} className={`rounded-full px-3 py-1 text-sm ${badgeColors[t]}`}>{t}</span>)}
+      <p className="flex flex-wrap justify-center gap-1">
+        {pokemon.type.split("/").map((t) => <TypeBadge key={t} type={t} />)}
       </p>
       <p className="font-semibold">Base stat total: {stats ? sum(stats) : "…"}</p>
       <dl className="text-left text-sm">
@@ -98,19 +104,37 @@ export default function ComparePage({ teamIds = [] }) {
             {rows.map(([label, x, y, max]) => (
               <li key={label} className="grid grid-cols-[2.5rem_1fr_4.5rem_1fr_2.5rem] items-center gap-1 text-sm">
                 <span className={x > y ? "font-bold text-emerald-800" : ""}>{x}{x > y && " ★"}</span>
-                <span aria-hidden="true" className="flex h-3 justify-end bg-slate-200"><span className={x > y ? "bg-emerald-600" : "bg-slate-500"} style={{ width: `${(x / max) * 100}%` }} /></span>
+                <span 
+                  aria-hidden="true" 
+                  className="flex h-3 justify-end bg-slate-200"
+                ><span 
+                  className={x > y ? "bg-emerald-600" : "bg-slate-500"} 
+                  style={{ width: `${(x / max) * 100}%` }} />
+                </span>
                 <span className="font-semibold">{label}</span>
-                <span aria-hidden="true" className="flex h-3 bg-slate-200"><span className={y > x ? "bg-emerald-600" : "bg-slate-500"} style={{ width: `${(y / max) * 100}%` }} /></span>
+                <span 
+                  aria-hidden="true" 
+                  className="flex h-3 bg-slate-200"
+                >
+                <span 
+                  className={y > x ? "bg-emerald-600" : "bg-slate-500"} 
+                  style={{ width: `${(y / max) * 100}%` }} 
+                />
+                </span>
                 <span className={y > x ? "font-bold text-emerald-800" : ""}>{y}{y > x && " ★"}</span>
               </li>
             ))}
           </ul>
-          <p className="font-semibold">{result.reasons[0]}</p>
-          <div className="space-y-2 text-left">
-            <h3 className="text-xl font-bold text-gray-900">Verdict</h3>
-            <p className="font-semibold">{result.verdict}</p>
-            <ul className="list-disc pl-5">{result.reasons.slice(1).map((r) => <li key={r}>{r}</li>)}</ul>
-            <p className="text-sm">Disclaimer: This results only compares Pokémon types and base stats. This not include moves, abilities or levels.</p>
+          <p className="total-note">{result.reasons[0]}</p>
+          <div className="verdict-box">
+            <h3>Verdict</h3>
+            <div className="space-y-3 p-4">
+              <p className="verdict-result">{result.verdict}</p>
+              <ul className="verdict-reasons">
+                {result.reasons.slice(1).map((r) => <li key={r}>{r}</li>)}
+              </ul>
+              <p className="verdict-note">Disclaimer: These results only compare Pokémon types and base stats. They don’t include moves, abilities or levels.</p>
+            </div>
           </div>
         </>
       )}

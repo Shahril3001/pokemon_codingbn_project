@@ -6,6 +6,7 @@ import PokemonCard from './PokemonCard.jsx'
 import Footer from './Footer.jsx'
 import Section from './Section.jsx'
 import TrainerNote from './TrainerNote.jsx'
+import { badgeColors } from './components/typeColors.js'
 import GoToTop from "./components/ui/GoToTop.jsx";
 import { roster } from './components/pokemon.js'
 import useCatalogue from './components/useCatalogue.js'
@@ -136,7 +137,7 @@ function App() {
                       clearFilters()
                     }}
                   >
-                    <div className="searchForm grid grid-cols-1 items-center gap-4 md:grid-cols-2">
+                    <div className="searchForm grid grid-cols-1 gap-4 md:grid-cols-2">
                       <label htmlFor="search-pokemon-name" className="text-white">
                         Search Pokémon:
                         <input
@@ -146,20 +147,6 @@ function App() {
                           placeholder="Search by name or number"
                           onChange={(e) => setQuery(e.target.value)}
                         />
-                      </label>
-                      <label htmlFor="search-pokemon-type" className="text-white">
-                        Type:
-                        <select
-                          id="search-pokemon-type"
-                          value={type}
-                          className="bg-white text-black border border-gray-300"
-                          onChange={(e) => setType(e.target.value)}
-                        >
-                          <option value="All">All types</option>
-                          {types.map((t) => (
-                            <option key={t} value={t}>{t}</option>
-                          ))}
-                        </select>
                       </label>
                       <label htmlFor="search-pokemon-sort" className="text-white">
                         Sort by:
@@ -174,7 +161,22 @@ function App() {
                           <option value="nameZA">Name Z–A</option>
                         </select>
                       </label>
-                      <button type="reset" className="w-full md:w-auto md:justify-self-end px-4 py-2 bg-red-500 rounded-lg  text-white">Clear filters</button>
+                  
+                      <div role="group" aria-label="Type" className="border-t border-white/20 pt-3 text-left text-white md:col-span-2">
+                        <p className="mb-2">Type:</p>
+                        <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
+                          {['All', ...types].map((t) => (
+                            <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)}
+                              className={`rounded-full px-2 py-1 text-sm font-medium ${badgeColors[t] ? `type-badge ${badgeColors[t]}` : 'bg-white text-gray-900'} ${type === t ? 'ring-4 ring-amber-400' : ''}`}>
+                              {t === 'All' ? 'All types' : t}{type === t && ' ✓'}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                        
+                      <button type="reset" className="w-full rounded-lg bg-red-500 px-4 py-2 text-white md:col-span-2 md:w-auto md:justify-self-end">
+                        Clear filters ⟲
+                      </button>
                     </div>
                   </form>
                   <div className="my-6 flex flex-wrap justify-end gap-2">
@@ -182,7 +184,7 @@ function App() {
                       <button key={v} type="button" aria-pressed={view === v}
                         onClick={() => updateUrl({ view: v === 'list' ? v : '', page: params.get('page') })}
                         className={`rounded-lg px-4 py-2 ${view === v ? 'bg-yellow-400 text-black' : 'bg-black text-white'}`}>
-                        {v === 'grid' ? 'Grid view ▦' : 'List view ☷'}
+                        {v === 'grid' ? 'Grid view ⊞' : 'List view ☷'}
                       </button>
                     ))}
                     <button type="button"
@@ -235,11 +237,15 @@ function App() {
 
                     {pages > 1 && (
                       <nav aria-label="Pages" className="flex items-center justify-center gap-3">
-                        <button type="button" className="rounded-lg bg-black px-4 py-2 text-white disabled:opacity-40" disabled={page === 1}
-                          onClick={() => updateUrl({ page: page > 2 ? String(page - 1) : '' })}>Previous</button>
+                        <button type="button" 
+                          className="rounded-lg bg-gray-900 px-4 py-2 text-white disabled:opacity-40" 
+                          disabled={page === 1}
+                          onClick={() => updateUrl({ page: page > 2 ? String(page - 1) : '' })}>❮ Previous</button>
                         <span>Page {page} of {pages}</span>
-                        <button type="button" className="rounded-lg bg-black px-4 py-2 text-white disabled:opacity-40" disabled={page === pages}
-                          onClick={() => updateUrl({ page: String(page + 1) })}>Next</button>
+                        <button type="button" 
+                          className="rounded-lg bg-slate-700 px-4 py-2 text-white disabled:opacity-40" 
+                          disabled={page === pages}
+                          onClick={() => updateUrl({ page: String(page + 1) })}>Next ❯</button>
                       </nav>
                     )}
                   </div>

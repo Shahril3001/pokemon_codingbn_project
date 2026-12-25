@@ -24,7 +24,7 @@ export default function useTheme() {
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
-      // Storage is blocked: the choice lasts until the page closes.
+      console.warn("Could not save theme preference:", error);
     }
   }
 

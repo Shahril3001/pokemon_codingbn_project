@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/oxanium";
 
-/* Tailwind already includes a reset */
 @layer base {
   a { color: inherit; text-decoration: none; }
 }
@@ -15,15 +14,6 @@ body {
 .skip-link { position: absolute; left: -999rem; }
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: #000; color: #fff; padding: 8px 16px; }
 
-/* Dark theme */
-:root[data-theme="dark"] { color-scheme: dark; }
-[data-theme="dark"] body, [data-theme="dark"] .app { background-color: #16182a; }
-[data-theme="dark"] .page, [data-theme="dark"] .page :is(.text-gray-900, .text-gray-700, .text-gray-600, .text-emerald-800, .detail-back) { color: #e8e9f3; }
-[data-theme="dark"] :is(#kanto-starters, #kanto-starters h2, .trainer-note, .trainer-note h2, .team-summary, .team-summary h2, .team-detail, .team-detail h2, .guide, .detail-card, article, .team-summary li, .team-summary [role="group"], .compare-card, .trainer-note li) { background-color: #23263d !important; }
-[data-theme="dark"] .facts :is(dd, div) { color: #111; }
-[data-theme="dark"] .facts, [data-theme="dark"] .facts .text-gray-900 { color: #111; }
-
-/* Layout */
 .app { min-height: 100vh; background-color: #f8f6ec; }
 
 .page {
@@ -158,7 +148,7 @@ body {
 
 .nav-menu {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   flex: 1 1 20rem;
   max-width: 56rem;
   gap: 8px;
@@ -166,9 +156,8 @@ body {
 
 .nav-menu a { display: flex; align-items: center; justify-content: center; }
 
-@media (max-width: 480px) {
-  .nav-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 0.75rem; }
-  .nav-menu a { padding-inline: 4px; }
+@media (min-width: 768px) {
+  .nav-menu { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 .card-image { width: 100%; max-width: 20rem; aspect-ratio: 1; margin: 0 auto 12px; }
@@ -180,7 +169,7 @@ body {
 }
 
 .team-detail h2{
-  border-left: 8px solid #7ffb2c;
+  border-left: 8px solid #f8d751;
   border-bottom: 8px solid #2D304D;
   border-right: 2px solid #2E314E;
   padding: 20px 10px 10px 30px;
@@ -199,6 +188,61 @@ body {
 .team-detail{
   background-color: #f6ffee;
 }
+
+.team-slot{
+  min-height: 24rem;
+}
+
+.total-note {
+  padding: 10px 14px;
+  border: 2px solid #2e314e;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #009966;
+  font-weight: 700;
+}
+
+.verdict-box {
+  overflow: hidden;
+  border: 3px solid #2e314e;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #2a2d30;
+  text-align: left;
+}
+
+.verdict-box h3 {
+  padding: 10px 16px;
+  background-color: #f1fffe;
+  color: #009966;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.verdict-result {
+  padding: 12px;
+  border-left: 6px solid #0f766e;
+  border-radius: 6px;
+  background-color: #f1fffe;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.verdict-reasons li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.verdict-reasons li::before {
+  content: "▸ ";
+  color: #0f766e;
+}
+
+.verdict-note {
+  font-size: 0.8rem;
+  color: #6a7282;
+}
+
 
 .detail {
   margin: 0 auto; 
@@ -232,7 +276,33 @@ body {
   right: 20px;
 }
 
-/* Sticky top bar */
+.leaderboard-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 3px solid #2e314e;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #2a2d30;
+}
+
+.leaderboard-table th {
+  padding: 10px 8px;
+  background-color: #FB2C36;
+  color: #f8f6ec;
+  font-weight: 700;
+}
+
+.leaderboard-table td {
+  padding: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.leaderboard-table tbody tr:nth-child(even) { background-color: #FFFFFF; }
+.leaderboard-table tbody tr:nth-child(1) { background-color: #f8f6ec; font-weight: 700; }
+.leaderboard-table tbody tr:nth-child(2) { background-color: #e2e8f0; }
+.leaderboard-table tbody tr:nth-child(3) { background-color: #fed7aa; }
+
 .top-bar {
   position: sticky;
   top: 0;
@@ -253,6 +323,15 @@ body {
 
 html { scroll-padding-top: 11rem; }
 
+.compare-card:first-child {
+  background-color: #fff1f2;
+  border-color: #dc2626;
+}
+
+.compare-card:last-child {
+  background-color: #eff6ff;
+  border-color: #2563eb;
+}
 
 @media (hover: hover) {
   article:hover{
@@ -310,7 +389,7 @@ html { scroll-padding-top: 11rem; }
 }
 
 .trainer-note{
-  background-color: #e8fcfa;
+  background-color: #f1fffe;
 }
 
 .team-summary h2{
@@ -418,4 +497,61 @@ html { scroll-padding-top: 11rem; }
   #kanto-starters h2, .trainer-note h2, .team-summary h2, .team-detail h2 { padding: 12px 8px 8px 12px; font-size: 1.5rem; }
   .section-container { padding-inline: 0.25rem; }
   .guide .section-container { padding-inline: 0.75rem; }
+}
+
+button.type-badge:hover { color: revert-layer; }
+
+@media (max-width: 480px) {
+  .nav-menu { font-size: 0.75rem; }
+  .nav-menu a { padding-inline: 4px; }
+  .top-bar { padding: 6px 8px; }
+  .detail-card { padding: 40px 10px 12px; border-width: 3px; }
+  .card-button-grid { grid-template-columns: 1fr; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12141f;
+  --surface: #1d2033;
+  --raised: #272b42;
+  --line: #474d70;
+  --text: #e8e9f3;
+  --muted: #b4b8d0;
+}
+[data-theme="dark"] body, [data-theme="dark"] .app { background-color: var(--bg); }
+[data-theme="dark"] .page { color: var(--muted); border-color: var(--line); }
+[data-theme="dark"] .page :is(.text-gray-900, .text-gray-700, .detail-back, .card-title):not(.type-badge) { color: var(--text); }
+[data-theme="dark"] .page :is(.text-gray-600, .verdict-note) { color: var(--muted); }
+[data-theme="dark"] .page .text-black:not(.bg-amber-300, .bg-yellow-400, .bg-yellow-300, :focus-visible) { color: var(--text); }
+[data-theme="dark"] .page .text-emerald-800, [data-theme="dark"] .page .text-teal-800 { color: #6ee7b7; }
+[data-theme="dark"] .page .text-red-700, [data-theme="dark"] .page .text-red-500 { color: #fca5a5; }
+
+[data-theme="dark"] :is(#kanto-starters, .trainer-note, .team-summary, .team-detail, .guide, .detail-card) { background-color: var(--surface) !important; border-color: var(--line); }
+[data-theme="dark"] :is(#kanto-starters h2, .trainer-note h2, .team-summary h2, .team-detail h2) { background-color: var(--raised) !important; }
+[data-theme="dark"] .page :is(article, .team-summary li, .trainer-note li, .team-summary [role="group"], .compare-card, .bg-white:not(.type-badge)) { background-color: var(--raised) !important; }
+[data-theme="dark"] .page .bg-blue-50 { background-color: #1b2a47; }
+[data-theme="dark"] .page .bg-amber-50, [data-theme="dark"] .detail-card img { background-color: #3a3626; }
+[data-theme="dark"] .page .bg-slate-200 { background-color: #474d70; }
+[data-theme="dark"] .page .bg-yellow-100 { background-color: #423610; color: #fde68a; }
+[data-theme="dark"] #root .team-summary li.bg-red-50 { background-color: #3b1f2b !important; }
+[data-theme="dark"] #root .trainer-note li.bg-teal-100 { background-color: #14393a !important; }
+[data-theme="dark"] #root .compare-card:first-child { background-color: #3b1f2b !important; }
+[data-theme="dark"] #root .compare-card:last-child { background-color: #1c2a4a !important; }
+
+[data-theme="dark"] :is(.total-note, .verdict-box, .leaderboard-table) { background-color: var(--raised); border-color: var(--line); color: var(--text); }
+[data-theme="dark"] .total-note { color: #6ee7b7; }
+[data-theme="dark"] :is(.verdict-box h3, .verdict-result) { background-color: #14393a; color: #a7f3d0; }
+[data-theme="dark"] :is(.verdict-reasons li, .leaderboard-table td) { border-color: var(--line); }
+[data-theme="dark"] .leaderboard-table tbody tr:nth-child(n) { background-color: var(--raised); }
+[data-theme="dark"] .leaderboard-table tbody tr:nth-child(1) { background-color: #4a3f14; }
+[data-theme="dark"] .leaderboard-table tbody tr:nth-child(2) { background-color: #38415a; }
+[data-theme="dark"] .leaderboard-table tbody tr:nth-child(3) { background-color: #4a2f1c; }
+
+[data-theme="dark"] .header { background-color: #3b3414; }
+[data-theme="dark"] .header h1 { color: #fde68a; filter: none; }
+[data-theme="dark"] .header::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q150 15 300 40 T600 40 V60 H0Z' fill='%2312141f'/%3E%3C/svg%3E"); }
+[data-theme="dark"] .footer::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H600 V20 Q450 45 300 20 T0 20Z' fill='%2312141f'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) {
+  .header::before, .header::after, .footer::before, .footer::after { animation: none; }
 }

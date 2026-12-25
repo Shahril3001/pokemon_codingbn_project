@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { roster } from "./components/pokemon.js";
 import PokemonDetails from "./PokemonDetail.jsx";
-import { badgeColors } from "./components/typeColors.js";
+import TypeBadge from "./components/ui/TypeBadge.jsx";
 import { matchups as typeProfile } from "./components/matchups.js";
 
 const art = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
@@ -115,17 +115,17 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
           <p className="absolute top-2 left-2 py-1">No. {String(data.id).padStart(3, "0")}</p>
           <button type="button" aria-label={`Zoom in on ${name}`} onClick={() => zoomRef.current.showModal()}
             className="mx-auto mt-6 block w-full max-w-64 cursor-zoom-in">
-            <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-[175vmin] object-contain rounded-md border-2 border-slate-700" />
+            <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-full object-contain rounded-md border-2 border-slate-700" />
             <span className="text-sm text-gray-600">Click to zoom</span>
           </button>
-          <p className="flex justify-center gap-1">
+          <p className="flex flex-wrap justify-center gap-1">
             {data.types.map((t) => words(t.type.name)).map((type) => (
-              <span key={type} className={`rounded-full px-3 py-1 text-sm font-medium ${badgeColors[type]}`}>{type}</span>
+              <TypeBadge key={type} type={type} />
             ))}
           </p>
           <dialog ref={zoomRef} aria-label={`Large image of ${name}`} onClick={() => zoomRef.current.close()}
             className="m-auto cursor-zoom-out rounded-lg bg-white p-3 backdrop:bg-black/80">
-            <img src={local?.image ?? art(data.id)} alt={name} className="h-[75vmin] w-[75vmin] object-contain" />
+            <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-[min(75vmin,100%)] object-contain" />
             <button type="button" className={`${button} w-full bg-red-500`}>Close</button>
           </dialog>
           <p className="text-base text-gray-700 text-center">{local?.description ?? flavor ?? "No description available."}</p>

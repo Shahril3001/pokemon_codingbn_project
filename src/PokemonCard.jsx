@@ -1,27 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import PokemonDetails from './PokemonDetail.jsx'
-
-const badgeColors = {
-  Normal: 'bg-gray-200 text-gray-900',
-  Fire: 'bg-red-200 text-red-900',
-  Water: 'bg-blue-200 text-blue-900',
-  Electric: 'bg-yellow-200 text-yellow-900',
-  Grass: 'bg-green-200 text-green-900',
-  Ice: 'bg-cyan-200 text-cyan-900',
-  Fighting: 'bg-orange-300 text-orange-950',
-  Poison: 'bg-purple-200 text-purple-900',
-  Ground: 'bg-amber-300 text-amber-950',
-  Flying: 'bg-indigo-200 text-indigo-900',
-  Psychic: 'bg-pink-200 text-pink-900',
-  Bug: 'bg-lime-200 text-lime-900',
-  Rock: 'bg-amber-800 text-white',
-  Ghost: 'bg-violet-300 text-violet-950',
-  Dragon: 'bg-indigo-600 text-white',
-  Dark: 'bg-stone-700 text-white',
-  Steel: 'bg-slate-400 text-slate-950',
-  Fairy: 'bg-pink-300 text-pink-950',
-}
+import TypeBadge from "./components/ui/TypeBadge.jsx";
 
 function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, teamFull, onTeamToggle, noteCount, layout }) {
   const [showDetails, setShowDetails] = useState(false)
@@ -41,15 +21,12 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, team
         <img src={pokemon.image} alt={pokemon.name} loading="lazy" className={`${list ? 'sm:max-w-24' : 'max-w-48'} aspect-square w-full object-contain bg-amber-50 rounded-lg`} />
         <p className="absolute top-2 left-2 py-1 text-sm text-gray-600">No. {String(pokemon.id).padStart(3, '0')}</p>
         <h3 className="text-xl font-semibold text-gray-900">{pokemon.name}</h3>
-        <div className="pokemon-type flex gap-1">
+        <div className="flex flex-wrap justify-center gap-1">
           {types.map((type) => (
-            <span key={type} className={`rounded-full px-3 py-1 text-sm font-medium ${badgeColors[type] ?? 'bg-gray-200 text-gray-900'}`}>
-              {type}
-            </span>
+            <TypeBadge key={type} type={type} />
           ))}
         </div>
       </Link>
-      <p className="text-sm font-semibold">Base stat total: {pokemon.total}</p>
       <p className={selected ? 'font-bold text-emerald-800' : ''}>
         {selected ? 'On your team' : isWaiting ? 'Waiting to join' : 'Not selected'}
       </p>

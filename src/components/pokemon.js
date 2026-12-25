@@ -1,7 +1,7 @@
 const ART_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork'
 
 export const roster = [
-  // KANTO STARTERS (existing)
+  // KANTO STARTERS
   { id: 1, name: 'Bulbasaur', type: 'Grass/Poison', group: 'Kanto Starters', description: 'A Grass/Poison Seed Pokémon.', image: `${ART_URL}/1.png` },
   { id: 2, name: 'Ivysaur', type: 'Grass/Poison', group: 'Kanto Starters', description: 'A Grass/Poison Seed Pokémon that grows a flower bud on its back.', image: `${ART_URL}/2.png` },
   { id: 3, name: 'Venusaur', type: 'Grass/Poison', group: 'Kanto Starters', description: 'A Grass/Poison Seed Pokémon with a giant flower on its back.', image: `${ART_URL}/3.png` },
@@ -12,7 +12,7 @@ export const roster = [
   { id: 8, name: 'Wartortle', type: 'Water', group: 'Kanto Starters', description: 'A Water Turtle Pokémon with a fluffy tail.', image: `${ART_URL}/8.png` },
   { id: 9, name: 'Blastoise', type: 'Water', group: 'Kanto Starters', description: 'A Water Shellfish Pokémon with powerful water cannons.', image: `${ART_URL}/9.png` },
 
-  // OTHER KANTO POKÉMON (existing)
+  // OTHER KANTO POKÉMON
   { id: 25, name: 'Pikachu', type: 'Electric', group: 'Other Kanto Pokémon', description: 'An Electric Mouse Pokémon that stores electricity in its cheeks.', image: `${ART_URL}/25.png` },
   { id: 26, name: 'Raichu', type: 'Electric', group: 'Other Kanto Pokémon', description: 'An Electric Mouse Pokémon with powerful electrical attacks.', image: `${ART_URL}/26.png` },
   { id: 37, name: 'Vulpix', type: 'Fire', group: 'Other Kanto Pokémon', description: 'A Fire Fox Pokémon whose single tail splits into six.', image: `${ART_URL}/37.png` },
@@ -29,7 +29,7 @@ export const roster = [
   { id: 470, name: 'Leafeon', type: 'Grass', group: 'Other Kanto Pokémon', description: 'A Grass Verdant Pokémon that uses leaf-like body parts.', image: `${ART_URL}/470.png` },
   { id: 471, name: 'Glaceon', type: 'Ice', group: 'Other Kanto Pokémon', description: 'An Ice Fresh Snow Pokémon that can freeze its surroundings.', image: `${ART_URL}/471.png` },
 
-  // JOHTO POKÉMON (existing)
+  // JOHTO POKÉMON
   { id: 152, name: 'Chikorita', type: 'Grass', group: 'Johto Starters', description: 'A Grass Leaf Pokémon that emits a pleasant aroma.', image: `${ART_URL}/152.png` },
   { id: 155, name: 'Cyndaquil', type: 'Fire', group: 'Johto Starters', description: 'A Fire Fire Mouse Pokémon with flames on its back.', image: `${ART_URL}/155.png` },
   { id: 158, name: 'Totodile', type: 'Water', group: 'Johto Starters', description: 'A Water Big Jaw Pokémon with powerful bites.', image: `${ART_URL}/158.png` },
@@ -40,7 +40,7 @@ export const roster = [
   { id: 249, name: 'Lugia', type: 'Psychic/Flying', group: 'Johto Legendary', description: 'A Psychic/Flying Diving Pokémon known as the guardian of the seas.', image: `${ART_URL}/249.png` },
   { id: 250, name: 'Ho-Oh', type: 'Fire/Flying', group: 'Johto Legendary', description: 'A Fire/Flying Rainbow Pokémon said to bring happiness.', image: `${ART_URL}/250.png` },
 
-  // HOENN POKÉMON (existing)
+  // HOENN POKÉMON
   { id: 252, name: 'Treecko', type: 'Grass', group: 'Hoenn Starters', description: 'A Grass Wood Gecko Pokémon with excellent agility.', image: `${ART_URL}/252.png` },
   { id: 255, name: 'Torchic', type: 'Fire', group: 'Hoenn Starters', description: 'A Fire Chick Pokémon that produces flames inside its body.', image: `${ART_URL}/255.png` },
   { id: 258, name: 'Mudkip', type: 'Water', group: 'Hoenn Starters', description: 'A Water Mud Fish Pokémon with sensitive fins.', image: `${ART_URL}/258.png` },
@@ -51,7 +51,7 @@ export const roster = [
   { id: 376, name: 'Metagross', type: 'Steel/Psychic', group: 'Hoenn Pokémon', description: 'A Steel/Psychic Iron Leg Pokémon with extraordinary intelligence.', image: `${ART_URL}/376.png` },
   { id: 384, name: 'Rayquaza', type: 'Dragon/Flying', group: 'Hoenn Legendary', description: 'A Dragon/Flying Sky High Pokémon that protects the atmosphere.', image: `${ART_URL}/384.png` },
 
-  // SINNOH POKÉMON (existing)
+  // SINNOH POKÉMON
   { id: 387, name: 'Turtwig', type: 'Grass', group: 'Sinnoh Starters', description: 'A Grass Tiny Leaf Pokémon with a shell made of soil.', image: `${ART_URL}/387.png` },
   { id: 390, name: 'Chimchar', type: 'Fire', group: 'Sinnoh Starters', description: 'A Fire Chimp Pokémon with a flame on its tail.', image: `${ART_URL}/390.png` },
   { id: 393, name: 'Piplup', type: 'Water', group: 'Sinnoh Starters', description: 'A Water Penguin Pokémon with a proud personality.', image: `${ART_URL}/393.png` },
@@ -60,7 +60,7 @@ export const roster = [
   { id: 483, name: 'Dialga', type: 'Steel/Dragon', group: 'Sinnoh Legendary', description: 'A Steel/Dragon Temporal Pokémon that controls time.', image: `${ART_URL}/483.png` },
   { id: 484, name: 'Palkia', type: 'Water/Dragon', group: 'Sinnoh Legendary', description: 'A Water/Dragon Spatial Pokémon that controls space.', image: `${ART_URL}/484.png` },
 
-  // UNOVA POKÉMON (existing)
+  // UNOVA POKÉMON
   { id: 495, name: 'Snivy', type: 'Grass', group: 'Unova Starters', description: 'A Grass Grass Snake Pokémon known for its elegance.', image: `${ART_URL}/495.png` },
   { id: 498, name: 'Tepig', type: 'Fire', group: 'Unova Starters', description: 'A Fire Fire Pig Pokémon that shoots fireballs.', image: `${ART_URL}/498.png` },
   { id: 501, name: 'Oshawott', type: 'Water', group: 'Unova Starters', description: 'A Water Sea Otter Pokémon that uses its shell as a weapon.', image: `${ART_URL}/501.png` },
@@ -68,35 +68,33 @@ export const roster = [
   { id: 612, name: 'Haxorus', type: 'Dragon', group: 'Unova Pokémon', description: 'A Dragon Axe Jaw Pokémon with powerful tusks.', image: `${ART_URL}/612.png` },
   { id: 635, name: 'Hydreigon', type: 'Dark/Dragon', group: 'Unova Pokémon', description: 'A Dark/Dragon Brutal Pokémon with three heads.', image: `${ART_URL}/635.png` },
 
-  // KALOS POKÉMON (existing)
+  // KALOS POKÉMON
   { id: 650, name: 'Chespin', type: 'Grass', group: 'Kalos Starters', description: 'A Grass Spiny Nut Pokémon with a tough shell.', image: `${ART_URL}/650.png` },
   { id: 653, name: 'Fennekin', type: 'Fire', group: 'Kalos Starters', description: 'A Fire Fox Pokémon that releases hot air from its ears.', image: `${ART_URL}/653.png` },
   { id: 656, name: 'Froakie', type: 'Water', group: 'Kalos Starters', description: 'A Water Bubble Frog Pokémon that creates protective bubbles.', image: `${ART_URL}/656.png` },
   { id: 658, name: 'Greninja', type: 'Water/Dark', group: 'Kalos Starters', description: 'A Water/Dark Ninja Pokémon known for its incredible speed.', image: `${ART_URL}/658.png` },
   { id: 700, name: 'Sylveon', type: 'Fairy', group: 'Kalos Pokémon', description: 'A Fairy Intertwining Pokémon that uses ribbon-like feelers.', image: `${ART_URL}/700.png` },
 
-  // ALOLA POKÉMON (existing)
+  // ALOLA POKÉMON
   { id: 722, name: 'Rowlet', type: 'Grass/Flying', group: 'Alola Starters', description: 'A Grass/Flying Grass Quill Pokémon that attacks silently.', image: `${ART_URL}/722.png` },
   { id: 725, name: 'Litten', type: 'Fire', group: 'Alola Starters', description: 'A Fire Fire Cat Pokémon that produces flammable fur.', image: `${ART_URL}/725.png` },
   { id: 728, name: 'Popplio', type: 'Water', group: 'Alola Starters', description: 'A Water Sea Lion Pokémon that creates water balloons.', image: `${ART_URL}/728.png` },
   { id: 778, name: 'Mimikyu', type: 'Ghost/Fairy', group: 'Alola Pokémon', description: 'A Ghost/Fairy Disguise Pokémon that hides beneath a costume.', image: `${ART_URL}/778.png` },
 
-  // GALAR POKÉMON (existing)
+  // GALAR POKÉMON
   { id: 810, name: 'Grookey', type: 'Grass', group: 'Galar Starters', description: 'A Grass Chimp Pokémon that uses a special stick to create energy.', image: `${ART_URL}/810.png` },
   { id: 813, name: 'Scorbunny', type: 'Fire', group: 'Galar Starters', description: 'A Fire Rabbit Pokémon with powerful kicking abilities.', image: `${ART_URL}/813.png` },
   { id: 816, name: 'Sobble', type: 'Water', group: 'Galar Starters', description: 'A Water Water Lizard Pokémon that can become invisible.', image: `${ART_URL}/816.png` },
   { id: 887, name: 'Dragapult', type: 'Dragon/Ghost', group: 'Galar Pokémon', description: 'A Dragon/Ghost Stealth Pokémon that launches Dreepy from its head.', image: `${ART_URL}/887.png` },
 
-  // ===== NEW ADDITIONS (156 Pokémon) =====
-
-  // KANTO LEGENDARY (new)
+  // KANTO LEGENDARY
   { id: 144, name: 'Articuno', type: 'Ice/Flying', group: 'Kanto Legendary', description: 'An Ice/Flying Freeze Pokémon that creates blizzards with its wings.', image: `${ART_URL}/144.png` },
   { id: 145, name: 'Zapdos', type: 'Electric/Flying', group: 'Kanto Legendary', description: 'An Electric/Flying Electric Pokémon that controls lightning.', image: `${ART_URL}/145.png` },
   { id: 146, name: 'Moltres', type: 'Fire/Flying', group: 'Kanto Legendary', description: 'A Fire/Flying Flame Pokémon that scatters embers as it flies.', image: `${ART_URL}/146.png` },
   { id: 150, name: 'Mewtwo', type: 'Psychic', group: 'Kanto Legendary', description: 'A Psychic Genetic Pokémon created by science with immense power.', image: `${ART_URL}/150.png` },
   { id: 151, name: 'Mew', type: 'Psychic', group: 'Kanto Legendary', description: 'A Psychic New Species Pokémon said to contain the DNA of all Pokémon.', image: `${ART_URL}/151.png` },
 
-  // JOHTO STARTERS (new)
+  // JOHTO STARTERS
   { id: 153, name: 'Bayleef', type: 'Grass', group: 'Johto Starters', description: 'A Grass Leaf Pokémon with a spicy aroma around its neck.', image: `${ART_URL}/153.png` },
   { id: 154, name: 'Meganium', type: 'Grass', group: 'Johto Starters', description: 'A Grass Herb Pokémon whose breath revives plants.', image: `${ART_URL}/154.png` },
   { id: 156, name: 'Quilava', type: 'Fire', group: 'Johto Starters', description: 'A Fire Volcano Pokémon that scorches foes with flames.', image: `${ART_URL}/156.png` },
@@ -104,7 +102,7 @@ export const roster = [
   { id: 159, name: 'Croconaw', type: 'Water', group: 'Johto Starters', description: 'A Water Big Jaw Pokémon whose fangs never stop growing.', image: `${ART_URL}/159.png` },
   { id: 160, name: 'Feraligatr', type: 'Water', group: 'Johto Starters', description: 'A Water Big Jaw Pokémon with devastating biting power.', image: `${ART_URL}/160.png` },
 
-  // JOHTO POKÉMON (new)
+  // JOHTO POKÉMON
   { id: 161, name: 'Sentret', type: 'Normal', group: 'Johto Pokémon', description: 'A Normal Scout Pokémon that stands on its tail to watch for danger.', image: `${ART_URL}/161.png` },
   { id: 162, name: 'Furret', type: 'Normal', group: 'Johto Pokémon', description: 'A Normal Long Body Pokémon that squeezes into narrow burrows.', image: `${ART_URL}/162.png` },
   { id: 163, name: 'Hoothoot', type: 'Normal/Flying', group: 'Johto Pokémon', description: 'A Normal/Flying Owl Pokémon that always stands on one foot.', image: `${ART_URL}/163.png` },
@@ -172,7 +170,7 @@ export const roster = [
   { id: 247, name: 'Pupitar', type: 'Rock/Ground', group: 'Johto Pokémon', description: 'A Rock/Ground Hard Shell Pokémon that hides inside a tough shell.', image: `${ART_URL}/247.png` },
   { id: 251, name: 'Celebi', type: 'Psychic/Grass', group: 'Johto Legendary', description: 'A Psychic/Grass Time Travel Pokémon that travels across time.', image: `${ART_URL}/251.png` },
 
-  // HOENN STARTERS (new)
+  // HOENN STARTERS
   { id: 253, name: 'Grovyle', type: 'Grass', group: 'Hoenn Starters', description: 'A Grass Wood Gecko Pokémon that leaps between trees.', image: `${ART_URL}/253.png` },
   { id: 254, name: 'Sceptile', type: 'Grass', group: 'Hoenn Starters', description: 'A Grass Forest Pokémon that slashes foes with leaf blades.', image: `${ART_URL}/254.png` },
   { id: 256, name: 'Combusken', type: 'Fire/Fighting', group: 'Hoenn Starters', description: 'A Fire/Fighting Young Fowl Pokémon that kicks with blazing legs.', image: `${ART_URL}/256.png` },
@@ -180,7 +178,7 @@ export const roster = [
   { id: 259, name: 'Marshtomp', type: 'Water/Ground', group: 'Hoenn Starters', description: 'A Water/Ground Mud Fish Pokémon that lives in muddy swamps.', image: `${ART_URL}/259.png` },
   { id: 260, name: 'Swampert', type: 'Water/Ground', group: 'Hoenn Starters', description: 'A Water/Ground Mud Fish Pokémon with incredible strength.', image: `${ART_URL}/260.png` },
 
-  // HOENN POKÉMON (new)
+  // HOENN POKÉMON
   { id: 261, name: 'Poochyena', type: 'Dark', group: 'Hoenn Pokémon', description: 'A Dark Bite Pokémon that chases prey relentlessly.', image: `${ART_URL}/261.png` },
   { id: 262, name: 'Mightyena', type: 'Dark', group: 'Hoenn Pokémon', description: 'A Dark Bite Pokémon that obeys a skilled trainer.', image: `${ART_URL}/262.png` },
   { id: 263, name: 'Zigzagoon', type: 'Normal', group: 'Hoenn Pokémon', description: 'A Normal Tiny Raccoon Pokémon that zigzags as it walks.', image: `${ART_URL}/263.png` },
@@ -302,7 +300,7 @@ export const roster = [
   { id: 385, name: 'Jirachi', type: 'Steel/Psychic', group: 'Hoenn Legendary', description: 'A Steel/Psychic Wish Pokémon that grants wishes once every thousand years.', image: `${ART_URL}/385.png` },
   { id: 386, name: 'Deoxys', type: 'Psychic', group: 'Hoenn Legendary', description: 'A Psychic DNA Pokémon that mutated from a space virus.', image: `${ART_URL}/386.png` },
 
-  // SINNOH STARTERS (new)
+  // SINNOH STARTERS
   { id: 388, name: 'Grotle', type: 'Grass', group: 'Sinnoh Starters', description: 'A Grass Grove Pokémon that lives near water.', image: `${ART_URL}/388.png` },
   { id: 389, name: 'Torterra', type: 'Grass/Ground', group: 'Sinnoh Starters', description: 'A Grass/Ground Continent Pokémon with a forest on its back.', image: `${ART_URL}/389.png` },
   { id: 391, name: 'Monferno', type: 'Fire/Fighting', group: 'Sinnoh Starters', description: 'A Fire/Fighting Playful Pokémon that uses fire and martial arts.', image: `${ART_URL}/391.png` },
@@ -310,7 +308,7 @@ export const roster = [
   { id: 394, name: 'Prinplup', type: 'Water', group: 'Sinnoh Starters', description: 'A Water Penguin Pokémon that strikes with powerful flippers.', image: `${ART_URL}/394.png` },
   { id: 395, name: 'Empoleon', type: 'Water/Steel', group: 'Sinnoh Starters', description: 'A Water/Steel Emperor Pokémon with a majestic horn.', image: `${ART_URL}/395.png` },
 
-  // SINNOH POKÉMON (new)
+  // SINNOH POKÉMON
   { id: 396, name: 'Starly', type: 'Normal/Flying', group: 'Sinnoh Pokémon', description: 'A Normal/Flying Starling Pokémon that flies in flocks.', image: `${ART_URL}/396.png` },
   { id: 397, name: 'Staravia', type: 'Normal/Flying', group: 'Sinnoh Pokémon', description: 'A Normal/Flying Starling Pokémon that defends its territory.', image: `${ART_URL}/397.png` },
   { id: 398, name: 'Staraptor', type: 'Normal/Flying', group: 'Sinnoh Pokémon', description: 'A Normal/Flying Predator Pokémon with a fierce attitude.', image: `${ART_URL}/398.png` },
@@ -403,7 +401,7 @@ export const roster = [
   { id: 492, name: 'Shaymin', type: 'Grass', group: 'Sinnoh Legendary', description: 'A Grass Gratitude Pokémon that purifies polluted areas.', image: `${ART_URL}/492.png` },
   { id: 493, name: 'Arceus', type: 'Normal', group: 'Sinnoh Legendary', description: 'A Normal Alpha Pokémon said to have created the universe.', image: `${ART_URL}/493.png` },
 
-  // UNOVA STARTERS (new)
+  // UNOVA STARTERS
   { id: 496, name: 'Servine', type: 'Grass', group: 'Unova Starters', description: 'A Grass Grass Snake Pokémon that moves gracefully.', image: `${ART_URL}/496.png` },
   { id: 497, name: 'Serperior', type: 'Grass', group: 'Unova Starters', description: 'A Grass Regal Pokémon that commands respect.', image: `${ART_URL}/497.png` },
   { id: 499, name: 'Pignite', type: 'Fire/Fighting', group: 'Unova Starters', description: 'A Fire/Fighting Fire Pig Pokémon that uses fiery punches.', image: `${ART_URL}/499.png` },
@@ -411,7 +409,7 @@ export const roster = [
   { id: 502, name: 'Dewott', type: 'Water', group: 'Unova Starters', description: 'A Water Training Pokémon that trains rigorously.', image: `${ART_URL}/502.png` },
   { id: 503, name: 'Samurott', type: 'Water', group: 'Unova Starters', description: 'A Water Formidable Pokémon that uses sword-like attacks.', image: `${ART_URL}/503.png` },
 
-  // UNOVA POKÉMON (new)
+  // UNOVA POKÉMON
   { id: 504, name: 'Patrat', type: 'Normal', group: 'Unova Pokémon', description: 'A Normal Scout Pokémon that keeps watch over its territory.', image: `${ART_URL}/504.png` },
   { id: 505, name: 'Watchog', type: 'Normal', group: 'Unova Pokémon', description: 'A Normal Lookout Pokémon that uses its tail to check surroundings.', image: `${ART_URL}/505.png` },
   { id: 506, name: 'Lillipup', type: 'Normal', group: 'Unova Pokémon', description: 'A Normal Puppy Pokémon that is very intelligent.', image: `${ART_URL}/506.png` },
@@ -556,14 +554,14 @@ export const roster = [
   { id: 648, name: 'Meloetta', type: 'Normal/Psychic', group: 'Unova Legendary', description: 'A Normal/Psychic Melody Pokémon that changes with its song.', image: `${ART_URL}/648.png` },
   { id: 649, name: 'Genesect', type: 'Bug/Steel', group: 'Unova Legendary', description: 'A Bug/Steel Paleozoic Pokémon modified by Team Plasma.', image: `${ART_URL}/649.png` },
 
-  // KALOS STARTERS (new)
+  // KALOS STARTERS
   { id: 651, name: 'Quilladin', type: 'Grass', group: 'Kalos Starters', description: 'A Grass Spiny Armor Pokémon with a sturdy shell.', image: `${ART_URL}/651.png` },
   { id: 652, name: 'Chesnaught', type: 'Grass/Fighting', group: 'Kalos Starters', description: 'A Grass/Fighting Spiny Armor Pokémon that uses its shell as a shield.', image: `${ART_URL}/652.png` },
   { id: 654, name: 'Braixen', type: 'Fire', group: 'Kalos Starters', description: 'A Fire Fox Pokémon that uses a stick as a wand.', image: `${ART_URL}/654.png` },
   { id: 655, name: 'Delphox', type: 'Fire/Psychic', group: 'Kalos Starters', description: 'A Fire/Psychic Fox Pokémon that sees the future.', image: `${ART_URL}/655.png` },
   { id: 657, name: 'Frogadier', type: 'Water', group: 'Kalos Starters', description: 'A Water Bubble Frog Pokémon that is very agile.', image: `${ART_URL}/657.png` },
 
-  // KALOS POKÉMON (new)
+  // KALOS POKÉMON
   { id: 659, name: 'Bunnelby', type: 'Normal', group: 'Kalos Pokémon', description: 'A Normal Digging Pokémon that digs holes with its ears.', image: `${ART_URL}/659.png` },
   { id: 660, name: 'Diggersby', type: 'Normal/Ground', group: 'Kalos Pokémon', description: 'A Normal/Ground Digging Pokémon that uses its ears to dig.', image: `${ART_URL}/660.png` },
   { id: 661, name: 'Fletchling', type: 'Normal/Flying', group: 'Kalos Pokémon', description: 'A Normal/Flying Tiny Robin Pokémon that is very friendly.', image: `${ART_URL}/661.png` },
@@ -627,7 +625,7 @@ export const roster = [
   { id: 720, name: 'Hoopa', type: 'Psychic/Ghost', group: 'Kalos Legendary', description: 'A Psychic/Ghost Mischief Pokémon that teleports objects.', image: `${ART_URL}/720.png` },
   { id: 721, name: 'Volcanion', type: 'Fire/Water', group: 'Kalos Legendary', description: 'A Fire/Water Steam Pokémon that emits steam.', image: `${ART_URL}/721.png` },
 
-  // ALOLA STARTERS (new)
+  // ALOLA STARTERS
   { id: 723, name: 'Dartrix', type: 'Grass/Flying', group: 'Alola Starters', description: 'A Grass/Flying Blade Quill Pokémon that uses sharp feathers.', image: `${ART_URL}/723.png` },
   { id: 724, name: 'Decidueye', type: 'Grass/Ghost', group: 'Alola Starters', description: 'A Grass/Ghost Arrow Quill Pokémon that fires arrow-like quills.', image: `${ART_URL}/724.png` },
   { id: 726, name: 'Torracat', type: 'Fire', group: 'Alola Starters', description: 'A Fire Fire Cat Pokémon with a bell that burns with flame.', image: `${ART_URL}/726.png` },
@@ -635,7 +633,7 @@ export const roster = [
   { id: 729, name: 'Brionne', type: 'Water', group: 'Alola Starters', description: 'A Water Pop Star Pokémon that dances gracefully.', image: `${ART_URL}/729.png` },
   { id: 730, name: 'Primarina', type: 'Water/Fairy', group: 'Alola Starters', description: 'A Water/Fairy Soloist Pokémon that sings enchanting songs.', image: `${ART_URL}/730.png` },
 
-  // ALOLA POKÉMON (new)
+  // ALOLA POKÉMON
   { id: 731, name: 'Pikipek', type: 'Normal/Flying', group: 'Alola Pokémon', description: 'A Normal/Flying Woodpecker Pokémon that pecks at trees.', image: `${ART_URL}/731.png` },
   { id: 732, name: 'Trumbeak', type: 'Normal/Flying', group: 'Alola Pokémon', description: 'A Normal/Flying Bugle Beak Pokémon that produces loud sounds.', image: `${ART_URL}/732.png` },
   { id: 733, name: 'Toucannon', type: 'Normal/Flying', group: 'Alola Pokémon', description: 'A Normal/Flying Cannon Pokémon that fires seeds.', image: `${ART_URL}/733.png` },
@@ -715,7 +713,7 @@ export const roster = [
   { id: 808, name: 'Meltan', type: 'Steel', group: 'Alola Legendary', description: 'A Steel Hex Nut Pokémon that is made of liquid metal.', image: `${ART_URL}/808.png` },
   { id: 809, name: 'Melmetal', type: 'Steel', group: 'Alola Legendary', description: 'A Steel Hex Nut Pokémon with immense strength.', image: `${ART_URL}/809.png` },
 
-  // GALAR STARTERS (new)
+  // GALAR STARTERS
   { id: 811, name: 'Thwackey', type: 'Grass', group: 'Galar Starters', description: 'A Grass Chimp Pokémon that uses its stick to create beats.', image: `${ART_URL}/811.png` },
   { id: 812, name: 'Rillaboom', type: 'Grass', group: 'Galar Starters', description: 'A Grass Drummer Pokémon that uses its drum to attack.', image: `${ART_URL}/812.png` },
   { id: 814, name: 'Raboot', type: 'Fire', group: 'Galar Starters', description: 'A Fire Rabbit Pokémon that uses its feet to kick.', image: `${ART_URL}/814.png` },
@@ -723,7 +721,7 @@ export const roster = [
   { id: 817, name: 'Drizzile', type: 'Water', group: 'Galar Starters', description: 'A Water Water Lizard Pokémon that is very smart.', image: `${ART_URL}/817.png` },
   { id: 818, name: 'Inteleon', type: 'Water', group: 'Galar Starters', description: 'A Water Secret Agent Pokémon that uses its finger to shoot water.', image: `${ART_URL}/818.png` },
 
-  // GALAR POKÉMON (new)
+  // GALAR POKÉMON
   { id: 819, name: 'Skwovet', type: 'Normal', group: 'Galar Pokémon', description: 'A Normal Cheeky Pokémon that is very greedy.', image: `${ART_URL}/819.png` },
   { id: 820, name: 'Greedent', type: 'Normal', group: 'Galar Pokémon', description: 'A Normal Greedy Pokémon that stores food in its cheeks.', image: `${ART_URL}/820.png` },
   { id: 821, name: 'Rookidee', type: 'Flying', group: 'Galar Pokémon', description: 'A Flying Tiny Bird Pokémon that is very brave.', image: `${ART_URL}/821.png` },

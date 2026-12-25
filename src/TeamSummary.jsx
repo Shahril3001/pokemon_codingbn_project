@@ -16,6 +16,8 @@ export default function TeamSummary({
   const { covered, uncovered, shared } = analyseTeam(members);
   const locked = Boolean(waiting);
 
+  if (confirming && (members.length === 0 || locked)) setConfirming(false);
+
   useEffect(() => {
     if (waiting) choiceRef.current?.focus();
   }, [waiting]);
@@ -51,12 +53,14 @@ export default function TeamSummary({
       <div className="w-full space-y-3 text-center">
         {members.length === 0 && <p>Your team is empty. Choose a Pokémon below.</p>}
 
-        <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <ol className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
           {members.map((pokemon, index) => (
             <li key={pokemon.id}
               className="space-y-2 break-words rounded-lg border-2 border-red-800 bg-red-50 p-3">
               <h3 className="font-semibold text-gray-900">{pokemon.name}</h3>
+              <img src={pokemon.image} alt="" loading="lazy"
+                className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-amber-50 object-contain" />
               <Link to={`/pokemon/${pokemon.id}`} state={{ from: '/team' }} className="inline-block text-sm underline"
                 aria-label={`View details for ${pokemon.name}`}>
                 View details
@@ -93,8 +97,8 @@ export default function TeamSummary({
             </li>
           ))}
           {Array.from({ length: TEAM_LIMIT - members.length }, (_, i) => (
-            <li key={`empty-${i}`} className="rounded-lg border-2 border-dashed border-red-800 p-3">
-              <button type="button" className="rounded-lg bg-black px-4 py-2 text-white" onClick={() => {
+            <li key={`empty-${i}`} className="team-slot flex items-center justify-center rounded-lg border-2 border-dashed border-red-800 p-3">
+              <button type="button" className="rounded-lg bg-slate-700 px-4 py-2 text-white" onClick={() => {
                 const search = document.getElementById("team-search");
                 search.scrollIntoView({ block: "start" });
                 search.focus({ preventScroll: true });
@@ -103,6 +107,7 @@ export default function TeamSummary({
           ))}
         </ol>
       </div>
+
       <hr />
       <TeamPicker teamIds={members.map((p) => p.id)} full={members.length >= TEAM_LIMIT} locked={locked} onToggle={onToggle} />
       <TeamStats members={members} />
@@ -118,20 +123,24 @@ export default function TeamSummary({
       )}
 
       <hr />
-      <button type="button" className={`${buttonClass} w-full bg-red-500`}
-        onClick={() => setConfirming(true)} disabled={locked || members.length === 0}>
-        Clear Team ×
-      </button>
-      {confirming && members.length > 0 && (
-        <div role="group" aria-label="Confirm clearing the team" className="flex flex-wrap justify-center gap-2">
-          <p className="w-full">Remove all members from your team?</p>
-          <button type="button" autoFocus className={`${buttonClass} bg-teal-700`} onClick={() => setConfirming(false)}>Keep team</button>
-          <button type="button" className={`${buttonClass} bg-red-700`} onClick={() => { onClear(); setConfirming(false); }}>Clear team</button>
-        </div>
-      )}
-      <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
-        Back to Browse Pokémon ↵
-      </Link>
+     <div className="grid grid-cols-2 gap-2">
+        <button type="button" className={`${buttonClass} w-full bg-red-500`}
+          onClick={() => setConfirming(true)} disabled={locked || members.length === 0}>
+          Clear Team ×
+        </button>
+
+        <Link to="/" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">
+          Back to Browse Pokémon ↵
+        </Link>
+
+        {confirming && (
+          <div role="group" aria-label="Confirm clearing the team" className="col-span-2 grid grid-cols-2 gap-2">
+            <p className="col-span-2">Remove all members from your team?</p>
+            <button type="button" autoFocus className={`${buttonClass} bg-teal-700`} onClick={() => setConfirming(false)}>Keep team</button>
+            <button type="button" className={`${buttonClass} bg-red-700`} onClick={() => { onClear(); setConfirming(false); }}>Clear team</button>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

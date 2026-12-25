@@ -1,25 +1,5 @@
 import { useState, useEffect } from "react";
-
-const badgeColors = {
-  Normal: 'bg-gray-200 text-gray-900',
-  Fire: 'bg-red-200 text-red-900',
-  Water: 'bg-blue-200 text-blue-900',
-  Electric: 'bg-yellow-200 text-yellow-900',
-  Grass: 'bg-green-200 text-green-900',
-  Ice: 'bg-cyan-200 text-cyan-900',
-  Fighting: 'bg-orange-300 text-orange-950',
-  Poison: 'bg-purple-200 text-purple-900',
-  Ground: 'bg-amber-300 text-amber-950',
-  Flying: 'bg-indigo-200 text-indigo-900',
-  Psychic: 'bg-pink-200 text-pink-900',
-  Bug: 'bg-lime-200 text-lime-900',
-  Rock: 'bg-amber-800 text-white',
-  Ghost: 'bg-violet-300 text-violet-950',
-  Dragon: 'bg-indigo-600 text-white',
-  Dark: 'bg-stone-700 text-white',
-  Steel: 'bg-slate-400 text-slate-950',
-  Fairy: 'bg-pink-300 text-pink-950',
-}
+import TypeBadge from "./components/ui/TypeBadge.jsx";
 
 const statStyles = {
   hp: ["HP", "bg-emerald-600"],
@@ -135,15 +115,10 @@ function Facts({ id, showBadges, showSource, compact }) {
   return (
     <div className="facts space-y-1 text-left text-sm text-gray-900 rounded-lg bg-blue-50 p-2">
         {showBadges && (
-        <div className="pokemon-type flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {facts.types.map(type => {
             const label = type.charAt(0).toUpperCase() + type.slice(1);
-            const color = badgeColors[label] ?? "bg-gray-200 text-gray-900";
-            return (
-              <span key={type} className={`rounded-full px-3 py-1 text-sm font-medium ${color}`}>
-                {label}
-              </span>
-            );
+            return <TypeBadge key={type} type={label} />;
           })}
         </div>
       )}
