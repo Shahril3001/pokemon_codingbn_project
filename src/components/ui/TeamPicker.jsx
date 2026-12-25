@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { roster } from "../../pokemonData.js";
+import { roster } from "../pokemon.js";
 
 const options = [...new Map(roster.map((p) => [p.id, p])).values()].sort((a, b) => a.id - b.id);
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { roster } from "../../pokemonData.js";
+import { roster } from "../pokemon.js";
 
 export const TEAM_LIMIT = 6;
 const TEAM_KEY = "pokedex.team.v1";

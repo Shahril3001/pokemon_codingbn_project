@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { roster } from "./pokemonData.js";
+import { roster } from "./components/pokemon.js";
 import { classroomSample } from "./classroomSample.js";
 import { matchups } from "./components/matchups.js";
 import { badgeColors } from "./components/typeColors.js";

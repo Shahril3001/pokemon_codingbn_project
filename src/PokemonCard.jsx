@@ -23,27 +23,10 @@ const badgeColors = {
   Fairy: 'bg-pink-300 text-pink-950',
 }
 
-const minLevel = 1
-const maxLevel = 5
-
 function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, teamFull, onTeamToggle, noteCount, layout }) {
   const [showDetails, setShowDetails] = useState(false)
-  const [level, setLevel] = useState(minLevel)
-
   function toggleDetails() {
     setShowDetails(previous => !previous)
-  }
-
-  function minusLevel() {
-    setLevel(previous => Math.max(minLevel, previous - 1))
-  }
-
-  function addLevel() {
-    setLevel(previous => Math.min(maxLevel, previous + 1))
-  }
-
-  function resetLevel() {
-    setLevel(minLevel)
   }
 
   const types = pokemon.type.split('/')
@@ -92,31 +75,12 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, team
           onClick={toggleDetails}
           className={`px-4 py-2 rounded-lg text-white ${showDetails ? 'bg-gray-700' : 'bg-black'}`}
         >
-          {showDetails ? 'Hide details ▴' : 'Show details ▾'}
+          {showDetails ? 'Hide summary ▴' : 'Show summary ▾'}
         </button>
       </div>
       {showDetails && (
         <div className="w-full space-y-2 border-t border-gray-300 pt-2">
-          <p className="text-sm text-gray-700 text-justify">{pokemon.description}</p>
-          <PokemonDetails id={pokemon.id} />
-          <hr className='text-gray-600'/>
-          <p className="text-gray-900 text-sm font-semibold">Training level: {level} / {maxLevel}</p>
-          <div className="flex flex-wrap justify-center gap-2">
-            <button type="button" onClick={minusLevel} disabled={level === minLevel} className="px-4 py-2 bg-black rounded-lg text-white disabled:bg-gray-400 disabled:cursor-not-allowed">
-              −1
-            </button>
-            <button
-              type="button"
-              onClick={addLevel}
-              disabled={level === maxLevel}
-              className="px-4 py-2 bg-black rounded-lg text-white disabled:bg-gray-400 disabled:cursor-not-allowed"
-            >
-              +1
-            </button>
-            <button type="button" onClick={resetLevel} className="text-base px-4 py-2 mr-4 ml-4 bg-red-500 rounded-lg text-white">
-              Reset level ⟲
-            </button>
-          </div>
+          <PokemonDetails id={pokemon.id} compact />
         </div>
       )}
 

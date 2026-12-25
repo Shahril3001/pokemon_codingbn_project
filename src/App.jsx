@@ -7,8 +7,8 @@ import Footer from './Footer.jsx'
 import Section from './Section.jsx'
 import TrainerNote from './TrainerNote.jsx'
 import GoToTop from "./components/ui/GoToTop.jsx";
-import { roster } from './pokemonData.js'
-import useCatalogue from './useCatalogue.js'
+import { roster } from './components/pokemon.js'
+import useCatalogue from './components/useCatalogue.js'
 import { filterRoster } from './test/filterRoster.js'
 import { sortRoster } from './test/sortRoster.js'
 import ComparePage from "./ComparePage.jsx";
@@ -35,7 +35,6 @@ function readNotes() {
 }
 
 function App() {
-  // Search, type, sort, page, view and data source live in the URL
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
   const type = types.includes(params.get('type')) ? params.get('type') : 'All'
@@ -104,7 +103,6 @@ function App() {
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(params.get('page'))) || 1))
   const shown = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  // Region headings when sorted by number; one A–Z list when sorted by name
   const sections = []
   for (const pokemon of shown) {
     const title = sortBy === 'number' ? pokemon.group : 'All Pokémon'

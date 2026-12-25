@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { roster } from './pokemonData.js'
-import { classroomSample } from './classroomSample.js'
+import { roster } from './pokemon.js'
+import { classroomSample } from '../classroomSample.js'
 
 const URL = 'https://graphql.pokeapi.co/v1beta2'
 const QUERY = `{ pokemon(where: { id: { _lte: 1025 } }, order_by: { id: asc }) {

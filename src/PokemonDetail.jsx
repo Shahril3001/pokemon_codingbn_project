@@ -22,12 +22,12 @@ const badgeColors = {
 }
 
 const statStyles = {
-  hp: ["HP", "bg-green-500"],
-  attack: ["Attack", "bg-green-500"],
-  defense: ["Defense", "bg-green-500"],
-  "special-attack": ["Sp. Atk", "bg-green-500"],
-  "special-defense": ["Sp. Def", "bg-green-500"],
-  speed: ["Speed", "bg-green-500"],
+  hp: ["HP", "bg-emerald-600"],
+  attack: ["Attack", "bg-emerald-600"],
+  defense: ["Defense", "bg-emerald-600"],
+  "special-attack": ["Sp. Atk", "bg-emerald-600"],
+  "special-defense": ["Sp. Def", "bg-emerald-600"],
+  speed: ["Speed", "bg-emerald-600"],
 };
 
 const storageKey = id => `pokedex-facts-${id}`;
@@ -67,11 +67,11 @@ function toFacts(data) {
   };
 }
 
-export default function PokemonDetails({ id, showBadges = false, showSource = false }) {
-  return <Facts key={id} id={id} showBadges={showBadges} showSource={showSource} />;
+export default function PokemonDetails({ id, showBadges = false, showSource = false, compact = false }) {
+  return <Facts key={id} id={id} showBadges={showBadges} showSource={showSource} compact={compact} />;
 }
 
-function Facts({ id, showBadges, showSource }) {
+function Facts({ id, showBadges, showSource, compact }) {
   const [entry, setEntry] = useState(() => {
     const saved = readSaved(id);
     return saved && { ...saved, source: "Saved copy" };
@@ -162,8 +162,8 @@ function Facts({ id, showBadges, showSource }) {
         ))}
       </dl>
       <div className="rounded-md border-2 border-slate-700 bg-white">
-        <h4 className="bg-slate-700 px-2 text-center font-semibold text-white">Base stats</h4>
-        <ul className="space-y-1 p-2">
+        {!compact && <h4 className="bg-slate-700 px-2 text-center font-semibold text-white">Base stats</h4>}
+        {!compact && <ul className="space-y-1 p-2">
           {facts.stats.map(s => {
             const [label, color] = statStyles[s.name] ?? [s.name, "bg-slate-500"];
             return (
@@ -176,9 +176,9 @@ function Facts({ id, showBadges, showSource }) {
               </li>
             );
           })}
-        </ul>
-        <p className="flex justify-between border-t-2 border-slate-700 px-2 font-bold">
-          <span>Total</span>
+        </ul>}
+        <p className={`flex justify-between px-2 font-bold ${compact ? "py-1" : "border-t-2 border-slate-700"}`}>
+          <span>{compact ? "Base stat total" : "Total"}</span>
           <span>{facts.stats.reduce((sum, s) => sum + s.value, 0)}</span>
         </p>
       </div>
@@ -188,7 +188,7 @@ function Facts({ id, showBadges, showSource }) {
             Source: {entry.source} (fetched {new Date(entry.fetchedAt).toLocaleString()})
           </p>
           <button type="button" onClick={fetchAgain} disabled={loading} className={buttonClass}>
-            {loading ? "Refreshing…" : "Refresh"}
+            {loading ? "Refreshing…" : "Refresh ⟳"}
           </button>
         </div>
       )}

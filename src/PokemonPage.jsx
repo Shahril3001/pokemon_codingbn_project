@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
-import { roster } from "./pokemonData.js";
+import { roster } from "./components/pokemon.js";
 import PokemonDetails from "./PokemonDetail.jsx";
 import { badgeColors } from "./components/typeColors.js";
 import { matchups as typeProfile } from "./components/matchups.js";
@@ -115,7 +115,7 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
           <p className="absolute top-2 left-2 py-1">No. {String(data.id).padStart(3, "0")}</p>
           <button type="button" aria-label={`Zoom in on ${name}`} onClick={() => zoomRef.current.showModal()}
             className="mx-auto mt-6 block w-full max-w-64 cursor-zoom-in">
-            <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-full object-contain rounded-md border-2 border-slate-700" />
+            <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-[175vmin] object-contain rounded-md border-2 border-slate-700" />
             <span className="text-sm text-gray-600">Click to zoom</span>
           </button>
           <p className="flex justify-center gap-1">
@@ -126,7 +126,7 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
           <dialog ref={zoomRef} aria-label={`Large image of ${name}`} onClick={() => zoomRef.current.close()}
             className="m-auto cursor-zoom-out rounded-lg bg-white p-3 backdrop:bg-black/80">
             <img src={local?.image ?? art(data.id)} alt={name} className="h-[75vmin] w-[75vmin] object-contain" />
-            <button type="button" className={`${button} w-full bg-black`}>Close</button>
+            <button type="button" className={`${button} w-full bg-red-500`}>Close</button>
           </dialog>
           <p className="text-base text-gray-700 text-center">{local?.description ?? flavor ?? "No description available."}</p>
           <PokemonDetails id={data.id} showSource />
@@ -140,12 +140,12 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
           </button>
           {!local && <p>This Pokémon isn’t in your roster, so it can’t be added to a team or compared.</p>}
           {local && full && <p>Your team is full. Remove a member first.</p>}
-          {local && <Link to={`/compare?a=${data.id}&b=${data.id === 4 ? 1 : 4}`} className="btn block w-full rounded-lg bg-black px-4 py-2 text-center text-white">Compare</Link>}
+          {local && <Link to={`/compare?a=${data.id}&b=${data.id === 4 ? 1 : 4}`} className="btn block w-full rounded-lg bg-black px-4 py-2 text-center text-white">Compare ⇄</Link>}
           {state?.from === "/team" && <Link to="/team" className="btn block w-full rounded-lg bg-teal-700 px-4 py-2 text-center text-white">Back to team ↵</Link>}
           </div>
           <aside className="min-w-0 space-y-3" aria-label="Matchups, training and evolution">
           <div className="rounded-lg bg-blue-50 p-2 text-sm text-gray-900">
-            <h4 className="font-semibold">Evolution chain</h4>
+            <h3 className="font-semibold text-3xl mb-3">Evolution chain</h3>
             {chain ? (
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {stages(chain.chain).map((stage) => (

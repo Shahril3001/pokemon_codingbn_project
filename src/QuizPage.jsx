@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { roster } from "./pokemonData.js";
+import { roster } from "./components/pokemon.js";
 
 const ROUNDS = 8;
 const KEY = "pokedex.quiz.v1";
@@ -83,7 +83,8 @@ export default function QuizPage() {
   });
 
   return (
-    <section className="team-summary mx-auto w-full max-w-2xl space-y-4">
+    <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+    <section className="team-summary w-full space-y-4" aria-label="Quiz game">
       <h2 className="text-3xl font-bold text-gray-900 text-left">Who’s that Pokémon?</h2>
 
       {!game && (
@@ -99,8 +100,10 @@ export default function QuizPage() {
       {playing && (
         <div className="space-y-3">
           <p>Round {game.index + 1} of {ROUNDS} | Score {game.score} | Streak {game.streak} (best {game.best}) | Time {clock(seconds)}</p>
-          <img src={round.answer.image} alt={picked ? round.answer.name : "Mystery Pokémon silhouette"} draggable="false"
-            className={`mx-auto aspect-square w-full max-w-64 rounded-lg bg-amber-50 object-contain ${picked ? "" : "brightness-0"}`} />
+          <div className="mx-auto w-full max-w-64 rounded-lg bg-amber-50">
+            <img src={round.answer.image} alt={picked ? round.answer.name : "Mystery Pokémon silhouette"} draggable="false"
+              className={`aspect-square w-full object-contain ${picked ? "" : "brightness-0"}`} />
+          </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {round.choices.map((p, i) => {
               const right = picked && p.id === round.answer.id;
@@ -138,11 +141,12 @@ export default function QuizPage() {
         </div>
       )}
 
-      {!playing && (
-        <div>
-          <h3 className="text-xl font-bold text-gray-900">Top 10</h3>
+    </section>
+
+    <section className="team-summary w-full space-y-4" aria-label="Leaderboard">
+          <h2 className="text-2xl font-bold text-gray-900 text-left">Top 10</h2>
           {scores.length === 0 ? <p>No records yet. Finish a quiz to set the first one.</p> : (
-            <table className="w-full text-left">
+            <table className="w-full text-left text-sm">
               <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Time</th></tr></thead>
               <tbody>
                 {scores.map((s, i) => (
@@ -151,8 +155,7 @@ export default function QuizPage() {
               </tbody>
             </table>
           )}
-        </div>
-      )}
     </section>
+    </div>
   );
 }
