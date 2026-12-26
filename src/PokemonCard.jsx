@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import PokemonDetails from './PokemonDetail.jsx'
 import TypeBadge from "./components/ui/TypeBadge.jsx";
 
-function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, teamFull, onTeamToggle, noteCount, layout }) {
+function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, teamFull, onTeamToggle, noteCount, layout, favourite, onFavourite, statText }) {
   const [showDetails, setShowDetails] = useState(false)
   function toggleDetails() {
     setShowDetails(previous => !previous)
@@ -17,6 +17,11 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, team
 
   return (
     <article className={`relative flex h-full min-w-0 flex-col items-center gap-2 rounded-lg border shadow-sm px-4 pb-4 pt-12 ${list ? 'sm:flex-row sm:flex-wrap sm:justify-between' : ''} ${cardColor}`}>
+      <button type="button" aria-pressed={favourite} aria-label={`Favourite ${pokemon.name}`}
+        onClick={() => onFavourite(pokemon.id)}
+        className={`absolute top-2 right-2 h-9 w-9 rounded-full text-white ${favourite ? 'bg-pink-600' : 'bg-slate-700'}`}>
+        {favourite ? '♥' : '♡'}
+      </button>
       <Link to={`/pokemon/${pokemon.id}`} className="flex flex-col items-center gap-2">
         <img src={pokemon.image} alt={pokemon.name} loading="lazy" className={`${list ? 'sm:max-w-24' : 'max-w-48'} aspect-square w-full object-contain bg-amber-50 rounded-lg`} />
         <p className="absolute top-2 left-2 py-1 text-sm text-gray-600">No. {String(pokemon.id).padStart(3, '0')}</p>
@@ -33,6 +38,7 @@ function PokemonCard({ pokemon, selected, isCaptain, isWaiting, teamLocked, team
       {isCaptain && (
         <p className="rounded-full bg-yellow-200 px-3 text-sm font-semibold text-yellow-900">★ Captain</p>
       )}
+      {statText && <p className="font-semibold">{statText}</p>}
       <p className="text-sm">Field notes: {noteCount}</p>
       {teamFull && !selected && <p className="text-sm text-red-500">Your team is full. Remove a member to add this one.</p>}
       <div className="card-button-grid grid grid-cols-2 gap-2 w-full">

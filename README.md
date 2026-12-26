@@ -1,17 +1,18 @@
 # Pokémon Training Planner
 
-Planning a Pokémon team? This web app is focus on help you to browse Pokémon, build a team, compare two of them side by side, test your memory with a quiz, and keep your own trainer notes.
+Planning a Pokémon team? This is web app helps you browse Pokémon, build a team, compare two of them side by side, test your memory with a quiz, and keep your own trainer notes.
 
 **Live site:** https://pokemon-codingbn-project-vbr4.vercel.app/
 
 
 ## What you can do
 
-- **Browse Pokémon.** Search by name or number, filter by type, sort the list, and switch between grid and list views.
+- **Browse Pokémon.** Search by name or number, filter by type, sort by number, name, total base stats or a single stat, and switch between grid and list views.
+- **Save favourites.** Tap the heart on a card, then show only your favourites.
 - **See the details.** Each Pokémon has its own page with stats, abilities, type matchups and its evolution chain.
-- **Build a team.** Pick up to 6 Pokémon, choose a captain, change their order, and see where your team is strong or weak.
+- **Build a team.** Pick up to 6 Pokémon, choose a captain, change their order by dragging or with the Move buttons, and see where your team is strong or weak.
 - **Compare two Pokémon.** Put them next to each other and get a simple verdict based on their types and base stats.
-- **Play a quiz.** Guess the Pokémon from its silhouette over 8 rounds, then see if you made the top 10.
+- **Play a quiz.** Guess the Pokémon from its silhouette over 8 rounds. Choose Easy (no timer), Medium (15 seconds) or Hard (7 seconds), with trickier choices on the last two. Each level has its own top 10.
 - **Write notes.** Save, edit and delete your own training notes for any Pokémon in the roster.
 - **Choose your look.** Switch between light and dark themes, on a phone or a computer.
 
@@ -40,11 +41,11 @@ You’ll need [Node.js](https://nodejs.org) (a recent LTS version is best).
 
 | Address | What you’ll find there |
 | --- | --- |
-| `/` | Browse, search and filter Pokémon |
-| `/team` | Your team and its strengths and weaknesses |
+| `/` | You able to browse, search and filter Pokémon |
+| `/team` | You able to assign your Pokémon team and its strengths and weaknesses |
 | `/compare` | A side-by-side comparison of two Pokémon |
-| `/quiz` | The “Who’s that Pokémon?” game and leaderboard |
-| `/notes` | Your trainer notebook |
+| `/quiz` | Play The “Who’s that Pokémon?” game and leaderboard |
+| `/notes` | You able to manage your trainer notebook |
 | `/guide` | A short guide to choosing your first partner |
 | `/pokemon/:id` | Details for one Pokémon, by number or name (for example `/pokemon/25` or `/pokemon/pikachu`) |
 
@@ -54,13 +55,14 @@ If you visit an address that doesn’t exist, the app lets you know and points y
 ## Where the data comes from
 
 - **[PokéAPI](https://pokeapi.co)** provides the live types, stats, abilities and evolution details.
-- **A local roster** inside the project holds the list of Pokémon the app works with.
-- **A classroom sample** of 25 Pokémon steps in if the live list can’t load. You can also switch to it yourself on the home page.
+- **A local roster** inside the project holds the list of all the Pokémon the app works with.
+- **A classroom sample** of 25 Pokémon steps in if the live list can’t load. You can also switch to it yourself on the home page. Sorting by a single stat needs the live data.
 
 
 ## What gets saved
 
-Your team, notes, quiz scores and theme choice are saved in your own browser. There’s no account to create. This also means they won’t follow you to another device, and clearing your browser data will remove them.
+Your team, favourites, notes, quiz scores and theme choice are saved in your own browser. There’s no account to create. This also means they won’t follow you to another device, and clearing your browser data will remove them.
+
 
 ## References
 

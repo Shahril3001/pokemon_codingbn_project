@@ -14,7 +14,8 @@ import { filterRoster } from './test/filterRoster.js'
 import { sortRoster } from './test/sortRoster.js'
 import ComparePage from "./ComparePage.jsx";
 import QuizPage from "./QuizPage.jsx";
-import useTeam, { TEAM_LIMIT } from "./components/ui/useTeam.jsx";
+import useFavourites from './components/useFavourites.js'
+import useTeam, { TEAM_LIMIT } from "./components/useTeam.jsx";
 import TeamSummary from "./TeamSummary.jsx";
 
 const getTypes = (pokemon) => pokemon.type.split('/')
@@ -24,6 +25,9 @@ const types = [...new Set(roster.flatMap(getTypes))]
 const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4'
 
 const PAGE_SIZE = 12
+// Order matches the stats array from useCatalogue
+const STATS = { hp: 'HP', attack: 'Attack', defense: 'Defense', spatk: 'Sp. Atk', spdef: 'Sp. Def', speed: 'Speed' }
+const statKeys = Object.keys(STATS)
 const NOTES_KEY = 'pokedex-notes-v1'
 
 function readNotes() {
@@ -58,9 +62,12 @@ function App() {
   const setSortBy = (value) => updateUrl({ sort: value === 'number' ? '' : value })
   const {
     teamIds, captainId, pendingId,
-    toggleMember, removeMember, makeCaptain, moveMember, clearTeam,
+    toggleMember, removeMember, makeCaptain, moveMember, placeMember, clearTeam,
     confirmReplace, cancelReplace,
   } = useTeam()
+
+  const [favourites, toggleFavourite] = useFavourites()
+  const favOnly = params.get('fav') === '1'
 
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -96,9 +103,15 @@ function App() {
   }, [notes])
 
   const { list, loading, failed, retry } = useCatalogue(useSample)
-  const filtered = filterRoster(list, query, type)
+  const filtered = filterRoster(list, query, type).filter((p) => !favOnly || favourites.includes(p.id))
 
-  const sorted = sortRoster(filtered, sortBy)
+  const hasStats = Boolean(list[0]?.stats)
+  const statIndex = statKeys.indexOf(sortBy)
+  const statValue = (p) => (sortBy === 'total' ? p.total : p.stats?.[statIndex])
+  const byStat = sortBy === 'total' || (statIndex >= 0 && hasStats)
+  const sorted = byStat
+    ? [...filtered].sort((a, b) => statValue(b) - statValue(a) || a.id - b.id)
+    : sortRoster(filtered, statIndex >= 0 ? 'number' : sortBy)
 
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(params.get('page'))) || 1))
@@ -106,13 +119,13 @@ function App() {
 
   const sections = []
   for (const pokemon of shown) {
-    const title = sortBy === 'number' ? pokemon.group : 'All Pokémon'
+    const title = sortBy === 'number' || (statIndex >= 0 && !hasStats) ? pokemon.group : 'All Pokémon'
     if (sections.at(-1)?.title !== title) sections.push({ title, members: [] })
     sections.at(-1).members.push(pokemon)
   }
 
   function clearFilters() {
-    updateUrl({ q: '', type: '', sort: '' })
+    updateUrl({ q: '', type: '', sort: '', fav: '' })
   }
 
   return (
@@ -159,6 +172,10 @@ function App() {
                           <option value="number">Pokédex number</option>
                           <option value="nameAZ">Name A–Z</option>
                           <option value="nameZA">Name Z–A</option>
+                          <option value="total">Total base stats (high to low)</option>
+                          {statKeys.map((key) => (
+                            <option key={key} value={key} disabled={!hasStats}>{STATS[key]} (high to low)</option>
+                          ))}
                         </select>
                       </label>
                   
@@ -180,6 +197,11 @@ function App() {
                     </div>
                   </form>
                   <div className="my-6 flex flex-wrap justify-end gap-2">
+                    <button type="button" aria-pressed={favOnly}
+                      onClick={() => updateUrl({ fav: favOnly ? '' : '1' })}
+                      className={`rounded-lg px-4 py-2 ${favOnly ? 'bg-pink-600 text-black' : 'bg-black text-white'}`}>
+                      Favourites ♥ ({favourites.length})
+                    </button>
                     {['grid', 'list'].map((v) => (
                       <button key={v} type="button" aria-pressed={view === v}
                         onClick={() => updateUrl({ view: v === 'list' ? v : '', page: params.get('page') })}
@@ -200,6 +222,7 @@ function App() {
                     </p>
                   )}
                   <div id="kanto-starters">
+                    {statIndex >= 0 && !hasStats && !loading && <p>Single-stat sorting needs live data.</p>}
                     <p role="status" className='font-semibold'>
                       {loading ? 'Loading Pokémon…' : `- Showing ${sorted.length} of ${list.length} Pokémon -`}
                     </p>
@@ -220,6 +243,9 @@ function App() {
                           {members.map((pokemon) => (
                             <PokemonCard
                               key={pokemon.id}
+                              favourite={favourites.includes(pokemon.id)}
+                              onFavourite={toggleFavourite}
+                              statText={byStat ? `${STATS[sortBy] ?? 'Total'}: ${statValue(pokemon)}` : ''}
                               pokemon={pokemon}
                               layout={view}
                               selected={teamIds.includes(pokemon.id)}
@@ -261,6 +287,7 @@ function App() {
                       onRemove={removeMember}
                       onMakeCaptain={makeCaptain}
                       onMove={moveMember}
+                      onPlace={placeMember}
                       onClear={clearTeam}
                       onReplace={confirmReplace}
                       onCancel={cancelReplace}

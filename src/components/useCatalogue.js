@@ -6,7 +6,7 @@ const URL = 'https://graphql.pokeapi.co/v1beta2'
 const QUERY = `{ pokemon(where: { id: { _lte: 1025 } }, order_by: { id: asc }) {
   id
   pokemontypes(order_by: { slot: asc }) { type { name } }
-  pokemonstats { base_stat }
+  pokemonstats(order_by: { stat_id: asc }) { base_stat }
 } }`
 
 const localById = new Map(roster.map((p) => [p.id, p]))
@@ -26,6 +26,7 @@ async function fetchLive() {
   return list.filter((p) => localById.has(p.id)).map((p) => ({
     ...localById.get(p.id),
     type: p.pokemontypes.map((t) => capital(t.type.name)).join('/'),
+    stats: p.pokemonstats.map((s) => s.base_stat),
     total: p.pokemonstats.reduce((sum, s) => sum + s.base_stat, 0),
   }))
 }

@@ -478,6 +478,13 @@ html { scroll-padding-top: 11rem; }
   }
 }
 
+@media (max-width: 639px) {
+  .website-theme { top: 10px; right: 10px; }
+  .header-banner {
+    width: 85%;
+    max-width: 22rem;
+  }
+}
 
 .card-button-grid{
   font-size: 12px;

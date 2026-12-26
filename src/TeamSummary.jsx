@@ -9,12 +9,59 @@ const buttonClass = "rounded-lg px-4 py-2 text-white disabled:opacity-40 disable
 
 export default function TeamSummary({
   members, captainId, waiting,
-  onToggle, onRemove, onMakeCaptain, onMove, onClear, onReplace, onCancel,
+  onToggle, onRemove, onMakeCaptain, onMove, onPlace, onClear, onReplace, onCancel,
 }) {
   const choiceRef = useRef(null);
   const [confirming, setConfirming] = useState(false);
   const { covered, uncovered, shared } = analyseTeam(members);
   const locked = Boolean(waiting);
+  const [dragId, setDragId] = useState(null);
+  const [message, setMessage] = useState("");
+
+  function announce(pokemon, slot) {
+    setMessage(`${pokemon.name} moved to slot ${slot}.`);
+  }
+
+  function move(pokemon, index, step) {
+    onMove(pokemon.id, step);
+    announce(pokemon, index + step + 1);
+  }
+
+  const [overId, setOverId] = useState(null);
+
+  const memberAt = (e) =>
+    Number(document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-member]")?.dataset.member) || null;
+
+  function dragStart(e, id) {
+    if (locked || e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragId(id);
+  }
+
+  function dragMove(e) {
+    if (dragId === null) return;
+    setOverId(memberAt(e));
+    // Scroll when the pointer is near the top or bottom of the screen
+    if (e.clientY < 140) window.scrollBy(0, -12);
+    else if (e.clientY > window.innerHeight - 80) window.scrollBy(0, 12);
+  }
+
+  function dragEnd() {
+    setDragId(null);
+    setOverId(null);
+  }
+
+  function drop(e) {
+    const targetId = memberAt(e);
+    const dragged = members.find((p) => p.id === dragId);
+    const targetIndex = members.findIndex((p) => p.id === targetId);
+    if (dragged && targetIndex !== -1 && targetId !== dragId && !locked) {
+      onPlace(dragged.id, targetId);
+      announce(dragged, targetIndex + 1);
+    }
+    dragEnd();
+  }
 
   if (confirming && (members.length === 0 || locked)) setConfirming(false);
 
@@ -53,11 +100,23 @@ export default function TeamSummary({
       <div className="w-full space-y-3 text-center">
         {members.length === 0 && <p>Your team is empty. Choose a Pokémon below.</p>}
 
+        {members.length > 1 && <p className="text-sm">Drag the ⠿ handle to reorder, or use the Move buttons.</p>}
+        <p role="status" className="sr-only">{message}</p>
+
         <ol className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
           {members.map((pokemon, index) => (
             <li key={pokemon.id}
-              className="space-y-2 break-words rounded-lg border-2 border-red-800 bg-red-50 p-3">
+              data-member={pokemon.id}
+              className={`space-y-2 break-words rounded-lg border-2 border-red-800 bg-red-50 p-3 ${dragId === pokemon.id ? "opacity-50" : ""} ${overId === pokemon.id && dragId !== pokemon.id ? "ring-4 ring-amber-400" : ""}`}>
+              <span aria-hidden="true"
+                onPointerDown={(e) => dragStart(e, pokemon.id)}
+                onPointerMove={dragMove}
+                onPointerUp={drop}
+                onPointerCancel={dragEnd}
+                className="block cursor-grab touch-none select-none rounded-lg border-2 border-dashed border-gray-500 py-2 text-sm font-semibold">
+                ⠿ Drag to reorder
+              </span>
               <h3 className="font-semibold text-gray-900">{pokemon.name}</h3>
               <img src={pokemon.image} alt="" loading="lazy"
                 className="mx-auto aspect-square w-full max-w-40 rounded-lg bg-amber-50 object-contain" />
@@ -84,13 +143,13 @@ export default function TeamSummary({
                 <button type="button" className={`${buttonClass} bg-black`}
                   disabled={locked || index === 0}
                   aria-label={`Move ${pokemon.name} up`}
-                  onClick={() => onMove(pokemon.id, -1)}>
+                  onClick={() => move(pokemon, index, -1)}>
                   Move up ▴
                 </button>
                 <button type="button" className={`${buttonClass} bg-blue-900`}
                   disabled={locked || index === members.length - 1}
                   aria-label={`Move ${pokemon.name} down`}
-                  onClick={() => onMove(pokemon.id, 1)}>
+                  onClick={() => move(pokemon, index, 1)}>
                   Move down ▾
                 </button>
               </div>
