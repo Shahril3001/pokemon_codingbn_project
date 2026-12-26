@@ -3,7 +3,7 @@
 Planning a Pokémon team? This is web app helps you browse Pokémon, build a team, compare two of them side by side, test your memory with a quiz, and keep your own trainer notes.
 
 **Live site:** https://pokemon-codingbn-project-vbr4.vercel.app/
-
+**Github Project:** https://github.com/Shahril3001/pokemon_codingbn_project
 
 ## What you can do
 
