@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { roster } from "./components/pokemon.js";
+import { classroomSample } from "./components/classroomSample.js";
 import { matchups } from "./components/matchups.js";
 import TypeBadge from "./components/ui/TypeBadge.jsx";
 import PokemonSelect from "./PokemonSelect.jsx";
 import { bestHit } from "./components/typeChart.js";
 
 const labels = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];
-const options = [...new Map(roster.map((p) => [p.id, p])).values()].sort((a, b) => a.id - b.id);
+const allPokemon = [...new Map(roster.map((p) => [p.id, p])).values()].sort((a, b) => a.id - b.id);
 const sum = (list) => list.reduce((total, n) => total + n, 0);
 
 function useStats(id, attempt) {
@@ -42,9 +43,12 @@ function conclude(a, b, statsA, statsB) {
   return { reasons, verdict };
 }
 
-export default function ComparePage() {
+export default function ComparePage({ teamIds = [] }) {
   const [params, setParams] = useSearchParams();
   const [attempt, setAttempt] = useState(0);
+  // Classroom sample and team, plus any Pokémon opened from a Compare link
+  const allowed = new Set([...classroomSample.map((p) => p.id), ...teamIds, Number(params.get("a")), Number(params.get("b"))]);
+  const options = allPokemon.filter((p) => allowed.has(p.id));
   const find = (id) => options.find((p) => String(p.id) === id);
   const a = find(params.get("a")) ?? options[0];
   let b = find(params.get("b")) ?? find("4") ?? options[1];
@@ -68,6 +72,7 @@ export default function ComparePage() {
         value={pokemon.id} 
         disabledId={other.id} 
         onPick={onPick} 
+        buttonProps={{ "aria-label": `${label}: ${pokemon.name}` }}
       />
       <img src={pokemon.image} alt={pokemon.name} className="mx-auto aspect-square w-full max-w-48 object-contain" />
       <h3 className="text-xl font-semibold text-gray-900">{pokemon.name}</h3>

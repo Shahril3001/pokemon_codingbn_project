@@ -9,7 +9,7 @@ const buttonClass = "rounded-lg px-4 py-2 text-white disabled:opacity-40 disable
 
 export default function TeamSummary({
   members, captainId, waiting,
-  onToggle, onRemove, onMakeCaptain, onMove, onPlace, onClear, onReplace, onCancel,
+  onToggle, onRemove, onMakeCaptain, onMove, onClear, onReplace, onCancel,
 }) {
   const choiceRef = useRef(null);
   const [confirming, setConfirming] = useState(false);
@@ -57,7 +57,9 @@ export default function TeamSummary({
     const dragged = members.find((p) => p.id === dragId);
     const targetIndex = members.findIndex((p) => p.id === targetId);
     if (dragged && targetIndex !== -1 && targetId !== dragId && !locked) {
-      onPlace(dragged.id, targetId);
+      // Move one slot at a time, using the same function as the Move buttons
+      const distance = targetIndex - members.indexOf(dragged);
+      for (let i = 0; i < Math.abs(distance); i++) onMove(dragged.id, Math.sign(distance));
       announce(dragged, targetIndex + 1);
     }
     dragEnd();
