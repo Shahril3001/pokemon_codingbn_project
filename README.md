@@ -4,6 +4,8 @@ Planning a Pokémon team? This is web app helps you browse Pokémon, build a tea
 
 **Live site:** https://pokemon-codingbn-project-vbr4.vercel.app/
 **Github Project:** https://github.com/Shahril3001/pokemon_codingbn_project
+**Latest Github Hash:** 31db806cbb6d2dd3351fb9cb3a1e3cff198d1dd5
+
 
 ## What you can do
 
@@ -80,3 +82,9 @@ Your team, favourites, notes, quiz scores and theme choice are saved in your own
 
 - Made by Shahril CodingBN Cohort 4. Pokémon data and official artwork: PokéAPI. Pokémon is a trademark of Nintendo, Creatures and GAME FREAK, and this is an unofficial fan project.
 - Fonts: Oxanium through Fontsource. Icons: Lucide and Hugeicons.
+
+
+## Submitted By
+Name: Shahril Radziman
+Date: 26/12/2026 
+CodingBN Cohort 4
