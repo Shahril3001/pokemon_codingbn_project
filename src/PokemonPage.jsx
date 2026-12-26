@@ -73,7 +73,7 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
             <button type="button" className={`${button} bg-black`} onClick={() => { setResult({ status: "loading" }); setAttempt(attempt + 1); }}>Try again</button>
           </>
         )}
-        <p><Link to="/" className="underline">Back to Browse Pokémon</Link></p>
+        <Link to="/" className="btn block max-w-[350px] w-full mx-auto rounded-lg bg-teal-700 px-4 py-2 text-center text-white mt-5">Back to Browse Pokémon ↵</Link>
       </div>
     );
   }

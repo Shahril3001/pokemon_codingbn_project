@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
-import logo from "../assets/banner.png";
+import banner from "../assets/banner.png";
+import logo from "../assets/logo.png";
 import { TEAM_LIMIT } from "./components/ui/useTeam.jsx";
 import useTheme from "./components/useTheme.js";
 
@@ -45,7 +46,7 @@ function Hero() {
     <header className="header">
       <ThemeToggle />
       <h1 className="header-title">Pokémon Training Planner</h1>
-      <img src={logo} alt="Kanto Field Guide logo" className="header-banner" />
+      <img src={banner} alt="Kanto Field Guide logo" className="header-banner" />
       <p className="header-description">Meet Pokémon from Kanto and other regions.</p>
     </header>
   );
@@ -56,8 +57,7 @@ export default function Header({ teamCount }) {
     <>
       <div className="top-bar">
         <Link to="/" className="top-logo" aria-label="Pokémon Training Planner home">
-          {/* Placeholder: swap these two spans for your own logo <img> */}
-          <span className="top-logo-mark" aria-hidden="true">PTP</span>
+          <img src={logo} alt="" className="h-8 w-8 object-contain" />
           <span>Training Planner</span>
         </Link>
         <NavMenu teamCount={teamCount} />
