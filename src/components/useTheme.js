@@ -12,7 +12,7 @@ function readChoice() {
 
 export default function useTheme() {
   const [choice, setChoice] = useState(readChoice);
-  const theme = choice ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const theme = choice ?? "light";
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

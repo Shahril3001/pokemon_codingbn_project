@@ -484,6 +484,12 @@ html { scroll-padding-top: 11rem; }
     width: 85%;
     max-width: 22rem;
   }
+  .top-logo {
+    margin: 0 auto;
+  }
+  .top-bar .nav-menu {
+    flex-basis: 100%;
+  }
 }
 
 .card-button-grid{
@@ -558,7 +564,3 @@ button.type-badge:hover { color: revert-layer; }
 [data-theme="dark"] .header h1 { color: #fde68a; filter: none; }
 [data-theme="dark"] .header::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q150 15 300 40 T600 40 V60 H0Z' fill='%2312141f'/%3E%3C/svg%3E"); }
 [data-theme="dark"] .footer::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H600 V20 Q450 45 300 20 T0 20Z' fill='%2312141f'/%3E%3C/svg%3E"); }
-
-@media (prefers-reduced-motion: reduce) {
-  .header::before, .header::after, .footer::before, .footer::after { animation: none; }
-}

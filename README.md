@@ -4,7 +4,7 @@ Planning a Pokémon team? This is web app helps you browse Pokémon, build a tea
 
 **Live site:** https://pokemon-codingbn-project-vbr4.vercel.app/
 **Github Project:** https://github.com/Shahril3001/pokemon_codingbn_project
-**Latest Github Hash:** 31db806cbb6d2dd3351fb9cb3a1e3cff198d1dd5
+**Latest Github Hash:** bf48669f3886d1074176c73fd6f0f077c58db98f
 
 
 ## What you can do

@@ -195,8 +195,18 @@ export default function TeamSummary({
         {confirming && (
           <div role="group" aria-label="Confirm clearing the team" className="col-span-2 grid grid-cols-2 gap-2">
             <p className="col-span-2">Remove all members from your team?</p>
-            <button type="button" autoFocus className={`${buttonClass} bg-teal-700`} onClick={() => setConfirming(false)}>Keep team</button>
-            <button type="button" className={`${buttonClass} bg-red-700`} onClick={() => { onClear(); setConfirming(false); }}>Clear team</button>
+            <button 
+              type="button" 
+              autoFocus className={`${buttonClass} bg-teal-700`} 
+              onClick={() => setConfirming(false)}>
+                Keep team ▤
+            </button>
+            <button 
+              type="button" 
+              className={`${buttonClass} bg-red-500`} 
+              onClick={() => { onClear(); setConfirming(false); }}>
+                Confirm Clear team ×
+            </button>
           </div>
         )}
       </div>

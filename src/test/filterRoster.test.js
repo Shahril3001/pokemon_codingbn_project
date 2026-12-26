@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { filterRoster } from "../src/filterRoster.js";
-import { roster } from "../src/pokemon.js";
+import { filterRoster } from "./filterRoster.js";
+import { roster } from "../components/pokemon.js";
 
 function ids(records) {
   return records.map((pokemon) => pokemon.id);

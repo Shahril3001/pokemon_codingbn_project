@@ -11,11 +11,12 @@ import GoToTop from "./components/ui/GoToTop.jsx";
 import { roster } from './components/pokemon.js'
 import useCatalogue from './components/useCatalogue.js'
 import { filterRoster } from './test/filterRoster.js'
-import { sortRoster } from './test/sortRoster.js'
+import { sortRoster, statValue, STATS, statKeys } from './test/sortRoster.js'
+import { filterFavourites } from './test/filterFavourites.js'
 import ComparePage from "./ComparePage.jsx";
 import QuizPage from "./QuizPage.jsx";
-import useFavourites from './components/useFavourites.js'
-import useTeam, { TEAM_LIMIT } from "./components/useTeam.jsx";
+import useFavourites from './components/ui/useFavourites.js'
+import useTeam, { TEAM_LIMIT } from "./components/ui/useTeam.jsx";
 import TeamSummary from "./TeamSummary.jsx";
 
 const getTypes = (pokemon) => pokemon.type.split('/')
@@ -25,9 +26,6 @@ const types = [...new Set(roster.flatMap(getTypes))]
 const gridClass = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4'
 
 const PAGE_SIZE = 12
-// Order matches the stats array from useCatalogue
-const STATS = { hp: 'HP', attack: 'Attack', defense: 'Defense', spatk: 'Sp. Atk', spdef: 'Sp. Def', speed: 'Speed' }
-const statKeys = Object.keys(STATS)
 const NOTES_KEY = 'pokedex-notes-v1'
 
 function readNotes() {
@@ -103,15 +101,12 @@ function App() {
   }, [notes])
 
   const { list, loading, failed, retry } = useCatalogue(useSample)
-  const filtered = filterRoster(list, query, type).filter((p) => !favOnly || favourites.includes(p.id))
+  const filtered = filterFavourites(filterRoster(list, query, type), favourites, favOnly)
 
   const hasStats = Boolean(list[0]?.stats)
   const statIndex = statKeys.indexOf(sortBy)
-  const statValue = (p) => (sortBy === 'total' ? p.total : p.stats?.[statIndex])
   const byStat = sortBy === 'total' || (statIndex >= 0 && hasStats)
-  const sorted = byStat
-    ? [...filtered].sort((a, b) => statValue(b) - statValue(a) || a.id - b.id)
-    : sortRoster(filtered, statIndex >= 0 ? 'number' : sortBy)
+  const sorted = sortRoster(filtered, sortBy)
 
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(params.get('page'))) || 1))
@@ -199,8 +194,8 @@ function App() {
                   <div className="my-6 flex flex-wrap justify-end gap-2">
                     <button type="button" aria-pressed={favOnly}
                       onClick={() => updateUrl({ fav: favOnly ? '' : '1' })}
-                      className={`rounded-lg px-4 py-2 ${favOnly ? 'bg-pink-600 text-black' : 'bg-black text-white'}`}>
-                      Favourites ♥ ({favourites.length})
+                      className={`rounded-lg px-4 py-2 ${favOnly ? 'bg-yellow-400 text-black' : 'bg-black text-white'}`}>
+                      Favourites ★ ({favourites.length})
                     </button>
                     {['grid', 'list'].map((v) => (
                       <button key={v} type="button" aria-pressed={view === v}
@@ -245,7 +240,7 @@ function App() {
                               key={pokemon.id}
                               favourite={favourites.includes(pokemon.id)}
                               onFavourite={toggleFavourite}
-                              statText={byStat ? `${STATS[sortBy] ?? 'Total'}: ${statValue(pokemon)}` : ''}
+                              statText={byStat ? `${STATS[sortBy] ?? 'Total'}: ${statValue(pokemon, sortBy)}` : ''}
                               pokemon={pokemon}
                               layout={view}
                               selected={teamIds.includes(pokemon.id)}

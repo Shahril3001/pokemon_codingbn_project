@@ -126,7 +126,7 @@ function Detail({ id, teamIds, pendingId, onTeamToggle }) {
           <dialog ref={zoomRef} aria-label={`Large image of ${name}`} onClick={() => zoomRef.current.close()}
             className="m-auto cursor-zoom-out rounded-lg bg-white p-3 backdrop:bg-black/80">
             <img src={local?.image ?? art(data.id)} alt={name} className="aspect-square w-[min(75vmin,100%)] object-contain" />
-            <button type="button" className={`${button} w-full bg-red-500`}>Close</button>
+            <button type="button" className={`${button} w-full bg-red-500`}>Close ×</button>
           </dialog>
           <p className="text-base text-gray-700 text-center">{local?.description ?? flavor ?? "No description available."}</p>
           <PokemonDetails id={data.id} showSource />

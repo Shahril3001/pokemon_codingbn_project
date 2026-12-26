@@ -68,7 +68,7 @@ export default function useTeam() {
     });
   }
 
-  // Drag and drop: move one member to another member's slot
+  // Drag and drop
   function placeMember(id, targetId) {
     change((current) => {
       const to = current.ids.indexOf(targetId);

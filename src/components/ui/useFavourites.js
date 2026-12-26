@@ -17,7 +17,9 @@ export default function useFavourites() {
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(favourites));
-    } catch { /* storage blocked */ }
+    } catch { 
+      console.warn("Could not save favourite preference:", error); 
+    }
   }, [favourites]);
 
   const toggleFavourite = (id) =>

@@ -3,16 +3,17 @@ import { Link } from 'react-router'
 function Footer() {
   return (
     <footer className="footer">
-      <Link to="/">
-        <p>Copyright 
-          <span className="text-amber-400 pl-1">
-            PokéAPI Nintendo
-          </span>, 2026 | Made by 
-          <span className="text-amber-400 pl-1">
-            Shahril CodingBN
-          </span>
-        </p>
-      </Link>
+      <p>
+        Copyright
+        <a href="https://pokeapi.co/" target="_blank" rel="noreferrer"
+          className="text-amber-400 pl-1 hover:underline">
+          PokéAPI
+        </a>
+        {' '}Nintendo, 2026 | Made by
+        <Link to="/" className="text-amber-400 pl-1 hover:underline">
+          Shahril CodingBN
+        </Link>
+      </p>
     </footer>
   )
 }
