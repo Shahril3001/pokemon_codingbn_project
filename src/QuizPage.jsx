@@ -6,7 +6,6 @@ const KEY = "pokedex.quiz.v1";
 const pool = [...new Map(roster.map((p) => [p.id, p])).values()];
 const button = "rounded-lg px-4 py-2 text-white disabled:cursor-not-allowed";
 
-// seconds: 0 means no timer. similar: wrong choices share a type with the answer
 const LEVELS = {
   easy: { label: "Easy", seconds: 0, similar: false },
   medium: { label: "Medium", seconds: 15, similar: true },
@@ -111,11 +110,11 @@ export default function QuizPage() {
   return (
     <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
     <section className="team-summary w-full space-y-4" aria-label="Quiz game">
-      <h2 className="text-3xl font-bold text-gray-900 text-left">Who’s that Pokémon?</h2>
+      <h2 className="text-3xl font-bold text-gray-900 text-left">Who’s that Pokémon? Quiz</h2>
 
       {!game && (
         <form onSubmit={start} className="space-y-3">
-          <p>{ROUNDS} rounds. Press 1–4 to answer and Enter to continue.</p>
+          <p>{ROUNDS} rounds. Press keyboard 1–4 to answer and Enter to continue.</p>
           <label className="block text-left">Your name:
             <input 
               value={name} 

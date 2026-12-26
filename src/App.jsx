@@ -194,8 +194,8 @@ function App() {
                   <div className="my-6 flex flex-wrap justify-end gap-2">
                     <button type="button" aria-pressed={favOnly}
                       onClick={() => updateUrl({ fav: favOnly ? '' : '1' })}
-                      className={`rounded-lg px-4 py-2 ${favOnly ? 'bg-yellow-400 text-black' : 'bg-black text-white'}`}>
-                      Favourites ★ ({favourites.length})
+                      className={`rounded-lg px-4 py-2 ${favOnly ? 'bg-pink-600 text-black' : 'bg-black text-white'}`}>
+                      Favourites ♥ ({favourites.length})
                     </button>
                     {['grid', 'list'].map((v) => (
                       <button key={v} type="button" aria-pressed={view === v}
